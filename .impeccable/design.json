@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: TripHub",
+  "extensions": {
+    "colorMeta": {
+      "navy": { "role": "neutral", "displayName": "Carrier Navy", "canonical": "#0D1B3D", "tonalRamp": ["#060E24", "#0D1B3D", "#16264F", "#2C3D6C", "#4E5874", "#8E9AC0", "#C6CCDE", "#F2F2F0"] },
+      "jet-red": { "role": "primary", "displayName": "Jet Red", "canonical": "#D7262D", "tonalRamp": ["#5A1013", "#8A1A1F", "#B81E25", "#D7262D", "#FF6B70", "#FF8085", "#FBE4E4", "#FFF3F3"] },
+      "carbon-purple": { "role": "secondary", "displayName": "Carbon Purple", "canonical": "#4B2E83", "tonalRamp": ["#251C47", "#37246A", "#4B2E83", "#6B52A3", "#9985C7", "#CDBDF3", "#E9E2F6", "#F6F2FC"] },
+      "stock-white": { "role": "neutral", "displayName": "Stock White", "canonical": "#F2F2F0", "tonalRamp": ["#4E5874", "#8E9AC0", "#C6CCDE", "#E4E8F3", "#F2F2F0", "#FFFFFF"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Wordmark and large titles, Archivo 70% width, 800, uppercase." },
+      "code": { "displayName": "Code", "purpose": "IATA codes and big figures in carbon purple." },
+      "body": { "displayName": "Body", "purpose": "Running text and field values, tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Coupon heads and field labels, Archivo Narrow caps, wide tracking at 12px." },
+      "figure": { "displayName": "Figure", "purpose": "Inline numbers in carbon purple." }
+    },
+    "shadows": [
+      { "name": "coupon", "value": "0 1px 2px rgba(13,27,61,.10), 0 6px 16px -8px rgba(13,27,61,.22)", "purpose": "Coupon resting on the ground (light)." },
+      { "name": "coupon-dark", "value": "0 1px 2px rgba(0,0,0,.4), 0 8px 20px -10px rgba(0,0,0,.6)", "purpose": "Coupon in dark theme." },
+      { "name": "appnav", "value": "0 -6px 18px -10px rgba(0,0,0,.45)", "purpose": "Upward shadow under the bottom bar." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(215,38,45,.35)", "purpose": "Field focus ring (dark: rgba(255,128,133,.45))." }
+    ],
+    "motion": [
+      { "name": "nav-slide", "value": "transform .3s cubic-bezier(.4,0,.2,1), opacity .22s ease", "purpose": "Bottom bar hide/show on home." },
+      { "name": "reduced-motion", "value": "durations .01ms", "purpose": "prefers-reduced-motion collapses all animation and transition." }
+    ],
+    "breakpoints": [
+      { "name": "column", "value": "520px max content width, phone-first (390px target)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Coupon",
+      "kind": "card",
+      "refersTo": "coupon",
+      "description": "The one card: white paper, hairline border, tabbed head, perforation, figures in carbon purple.",
+      "html": "<div class=\"ds-coupon\"><div class=\"ds-coupon-head\"><span>Prossimo viaggio</span><span class=\"ds-flag\">12 MAG → 15 MAG</span></div><div class=\"ds-body\"><span class=\"ds-code\">BRI</span> <span class=\"ds-arrow\">→</span> <span class=\"ds-code\">MAD</span></div><div class=\"ds-perf\"></div><div class=\"ds-body ds-fig\">AZ 1234 · 06:40</div></div>",
+      "css": ".ds-coupon{position:relative;background:var(--tw-coupon,#fff);border:1px solid var(--tw-rule,#C6CCDE);border-radius:4px;box-shadow:0 1px 2px rgba(13,27,61,.10),0 6px 16px -8px rgba(13,27,61,.22);color:var(--tw-ink,#0D1B3D);font-family:Archivo,system-ui,sans-serif;max-width:340px} .ds-coupon-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--tw-rule,#C6CCDE);font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase} .ds-flag{background:var(--tw-red,#D7262D);color:#fff;font-size:13px;letter-spacing:.04em;padding:3px 8px;border-radius:3px;text-transform:none} .ds-body{padding:12px 14px} .ds-code{font-stretch:70%;font-weight:800;font-size:40px;letter-spacing:.02em;line-height:1;color:var(--tw-figure,#4B2E83)} .ds-arrow{color:var(--tw-muted,#4E5874)} .ds-perf{position:relative;border-top:2px dashed var(--tw-rule,#C6CCDE);margin:0 12px} .ds-fig{font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:600;letter-spacing:.03em;color:var(--tw-figure,#4B2E83)}"
+    },
+    {
+      "name": "Carbon Copy Coupon",
+      "kind": "card",
+      "refersTo": "coupon-carbon",
+      "description": "Secondary or imported coupon in lilac carbon tint.",
+      "html": "<div class=\"ds-carbon\">Importato da PDF · 3 tratte</div>",
+      "css": ".ds-carbon{background:var(--tw-carbon,#E9E2F6);color:var(--tw-carbon-ink,#4B2E83);border-radius:4px;padding:12px 14px;font-family:Archivo,system-ui,sans-serif}"
+    },
+    {
+      "name": "VOID Stamp",
+      "kind": "custom",
+      "refersTo": "coupon",
+      "description": "Cancelled or deleted coupon is stamped, not removed.",
+      "html": "<div class=\"ds-void\"><span class=\"ds-code\">FCO</span> → <span class=\"ds-code\">LIS</span></div>",
+      "css": ".ds-void{position:relative;background:var(--tw-coupon,#fff);border:1px solid var(--tw-rule,#C6CCDE);border-radius:4px;padding:14px;max-width:300px;font-family:Archivo,system-ui,sans-serif} .ds-code{font-stretch:70%;font-weight:800;font-size:32px;color:var(--tw-figure,#4B2E83)} .ds-void::after{content:'VOID';position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-9deg);font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--tw-red-ink,#B81E25);border:3px solid currentColor;border-radius:3px;padding:1px 8px;opacity:.85}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Jet red action, condensed caps, 44px tall.",
+      "html": "<button class=\"ds-btn-primary\">+ Nuovo viaggio</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--tw-red,#D7262D);background:var(--tw-red,#D7262D);color:var(--tw-on-red,#fff);cursor:pointer} .ds-btn-primary:hover{background:var(--tw-red-ink,#B81E25);border-color:var(--tw-red-ink,#B81E25)} .ds-btn-primary:focus-visible{outline:2px solid var(--tw-red,#D7262D);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action with a strong 2px navy rule.",
+      "html": "<button class=\"ds-btn\">Annulla</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:4px;font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--tw-rule-strong,#0D1B3D);background:transparent;color:var(--tw-ink,#0D1B3D);cursor:pointer} .ds-btn:focus-visible{outline:2px solid var(--tw-red,#D7262D);outline-offset:2px}"
+    },
+    {
+      "name": "Shell Header",
+      "kind": "nav",
+      "refersTo": "shell",
+      "description": "Navy bar with TRIPHUB wordmark, 3px red rule, sync state.",
+      "html": "<div class=\"ds-shell\"><span class=\"ds-mark\">TRIP<b>HUB</b></span><span class=\"ds-sync\">Sincronizzato</span></div>",
+      "css": ".ds-shell{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--tw-nav,#0D1B3D);color:#F2F2F0;border-bottom:3px solid var(--tw-red,#D7262D);max-width:360px} .ds-mark{font-family:Archivo,system-ui,sans-serif;font-stretch:70%;font-weight:800;font-size:30px;letter-spacing:.01em;text-transform:uppercase;line-height:1} .ds-mark b{color:var(--tw-nav-on,#FF6B70);font-weight:800} .ds-sync{font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B9C2DC}"
+    },
+    {
+      "name": "Bottom Nav",
+      "kind": "nav",
+      "refersTo": "appnav",
+      "description": "Fixed navy bar of five modules; active item red.",
+      "html": "<nav class=\"ds-nav\"><a>Viaggi</a><a>Eventi</a><a>Ferie</a><a>Swap</a><a class=\"on\">FlightScan</a></nav>",
+      "css": ".ds-nav{display:flex;background:var(--tw-nav,#0D1B3D);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -6px 18px -10px rgba(0,0,0,.45);max-width:360px} .ds-nav a{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tw-nav-ink,#B9C2DC)} .ds-nav a.on{color:var(--tw-nav-on,#FF6B70)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ticket Wallet",
+    "overview": "Every trip is a ticket coupon. Legs, swaps and bookings are coupons in one wallet; they tear off along a perforation, or get stamped VOID when cancelled instead of vanishing. The page is stock-white paper, the shell and bottom bar are carrier navy, and the only loud ink is jet red (action, VOID) and carbon-copy purple (every figure a human reads off the ticket).",
+    "keyCharacteristics": [
+      "One card component (the coupon) with a tabbed head and dashed perforation across all three pages.",
+      "Carbon purple is reserved for filled figures: IATA codes, flight numbers, times, counts.",
+      "Jet red means act or void: primary button, VOID stamp, cancelled state, active nav item.",
+      "Condensed airline grotesk caps for codes and labels; normal-width Archivo for body.",
+      "Light is carbon paper; dark is navy night stock with lilac figures and no pure white text."
+    ],
+    "rules": [
+      { "name": "The Carbon Figure Rule", "body": "Numbers that are data (codes, times, flight numbers, counts) are carbon purple (--tw-figure). Prose, labels and headings are never purple.", "section": "colors" },
+      { "name": "The Red Means Act Rule", "body": "Jet red appears only for the primary action, VOID/cancelled, the shell underline and the active nav item. Never decorative.", "section": "colors" },
+      { "name": "The Dark Is Not Inverted Rule", "body": "Dark theme is navy stock with lilac figures. Body text is #E4E8F3, never pure white.", "section": "colors" },
+      { "name": "The Tight Display Rule", "body": "Large type is compressed (70% width), heavy and tightly tracked. Wide tracking belongs only to small labels at 13px or less.", "section": "typography" },
+      { "name": "The Paper Not Glass Rule", "body": "Depth comes from a coupon sitting on ground, never from blur, translucency or gradient. Only modal backdrops are tinted (navy at .6).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build every new card as a .tw-coupon with a .tw-coupon-head and, where it has sections, a .tw-perf.",
+      "Do set filled figures in --tw-figure and codes in Archivo 70% width at weight 800.",
+      "Do use .ic-* line icons, tinted with currentColor.",
+      "Do reference --tw-* tokens; add a new token to theme.css rather than hard-coding a hex.",
+      "Do VOID-stamp cancelled or deleted items.",
+      "Do keep 4px radii and 44px minimum tap height."
+    ],
+    "donts": [
+      "Don't use emoji or glyph characters as UI icons.",
+      "Don't use gradients, glass, blur or translucent cards.",
+      "Don't apply wide letter-spacing above 13px; large type stays tight.",
+      "Don't colour prose, headings or labels carbon purple.",
+      "Don't use jet red decoratively, or pure white text in dark theme.",
+      "Don't use round corners above 4px, except the circular perforation notches."
+    ]
+  }
+}

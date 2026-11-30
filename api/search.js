@@ -13,7 +13,6 @@ function fmtDur(min) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=3600");
   try {
@@ -21,8 +20,10 @@ module.exports = async (req, res) => {
     const from = String(q.from || "").toUpperCase();
     const to = String(q.to || "").toUpperCase();
     const date = String(q.date || "");
-    const minH = parseFloat(q.minH || "1");
-    const maxH = parseFloat(q.maxH || "6");
+    // input non valido o fuori scala: torna ai default, limitato a 0-24h
+    const clampH = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(24, Math.max(0, n)) : d; };
+    const minH = clampH(q.minH, 1);
+    const maxH = Math.max(minH, clampH(q.maxH, 6));
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       res.status(400).send(JSON.stringify({ error: "Parametri non validi: servono from, to (IATA) e date YYYY-MM-DD." }));
       return;

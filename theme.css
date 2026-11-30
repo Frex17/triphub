@@ -1,0 +1,155 @@
+/* TripHub · Portabiglietti — design system condiviso (home, Swap, FlightScan).
+   Caricare DOPO lo <style> della pagina: i token qui vincono. Regole in DESIGN.md. */
+
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("/assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("/assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/archivo-narrow-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/archivo-narrow-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- token: chiaro (carta coupon) ---------- */
+:root{
+  --tw-font:"Archivo",system-ui,sans-serif;
+  --tw-cond:"Archivo Narrow","Archivo",system-ui,sans-serif;
+  --tw-display:"Archivo",system-ui,sans-serif; /* usare con font-stretch:70%; font-weight:800 */
+
+  --tw-navy:#0D1B3D;      /* shell, barra, inchiostro */
+  --tw-navy-2:#16264F;
+  --tw-red:#D7262D;       /* azione primaria, VOID, annullato */
+  --tw-red-ink:#B81E25;   /* rosso come testo su carta */
+  --tw-on-red:#FFFFFF;
+  --tw-figure:#4B2E83;    /* numeri carta carbone: codici, orari, conteggi */
+  --tw-carbon:#E9E2F6;    /* copia carbone: coupon secondari, import */
+  --tw-carbon-ink:#4B2E83;
+
+  --tw-ground:#F2F2F0;    /* stock white */
+  --tw-coupon:#FFFFFF;
+  --tw-ink:#0D1B3D;
+  --tw-muted:#4E5874;
+  --tw-rule:#C6CCDE;
+  --tw-rule-strong:#0D1B3D;
+  --tw-field:#FFFFFF;
+
+  --tw-ok:#17693F;   --tw-ok-bg:#E1F1E8;
+  --tw-warn:#7A4D00; --tw-warn-bg:#FBEFD6;
+  --tw-bad:#B81E25;  --tw-bad-bg:#FBE4E4;
+
+  --tw-nav:#0D1B3D; --tw-nav-ink:#B9C2DC; --tw-nav-on:#FF6B70;
+
+  --tw-r:4px;
+  --tw-shadow:0 1px 2px rgba(13,27,61,.10),0 6px 16px -8px rgba(13,27,61,.22);
+  --tw-focus:0 0 0 3px rgba(215,38,45,.35);
+  color-scheme:light;
+}
+
+/* ---------- token: scuro (notte, occhi stanchi: niente bianco puro) ---------- */
+html[data-theme="dark"],html.tw-dark{
+  --tw-navy:#060E24;
+  --tw-navy-2:#0F1C3E;
+  --tw-red:#D7262D;
+  --tw-red-ink:#FF8085;
+  --tw-on-red:#FFF3F3;
+  --tw-figure:#CDBDF3;
+  --tw-carbon:#251C47;
+  --tw-carbon-ink:#D9CCF7;
+
+  --tw-ground:#0A1430;
+  --tw-coupon:#13234A;
+  --tw-ink:#E4E8F3;
+  --tw-muted:#A4AECB;
+  --tw-rule:#2C3D6C;
+  --tw-rule-strong:#8E9AC0;
+  --tw-field:#0E1B3B;
+
+  --tw-ok:#7FD6A6;   --tw-ok-bg:#12352A;
+  --tw-warn:#F2C46B; --tw-warn-bg:#3A2C10;
+  --tw-bad:#FF8085;  --tw-bad-bg:#3D1620;
+
+  --tw-nav:#060E24; --tw-nav-ink:#97A2C4; --tw-nav-on:#FF7A7F;
+
+  --tw-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px -10px rgba(0,0,0,.6);
+  --tw-focus:0 0 0 3px rgba(255,128,133,.45);
+  color-scheme:dark;
+}
+
+/* ---------- superfici del browser ---------- */
+html{background:var(--tw-ground);-webkit-tap-highlight-color:transparent}
+body{font-family:var(--tw-font);color:var(--tw-ink);background:var(--tw-ground);font-variant-numeric:tabular-nums;caret-color:var(--tw-red)}
+::selection{background:var(--tw-carbon);color:var(--tw-carbon-ink)}
+:focus-visible{outline:2px solid var(--tw-red);outline-offset:2px}
+*{scrollbar-color:var(--tw-rule) transparent;scrollbar-width:thin}
+a{text-underline-offset:3px}
+input,select,textarea,button{font-family:inherit}
+input::placeholder,textarea::placeholder{color:var(--tw-muted);opacity:1}
+
+/* ---------- tipografia ---------- */
+.tw-label{font-family:var(--tw-cond);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-muted)}
+/* display e codici: Archivo compresso al 70%, pesante, spaziatura stretta. Il tracking largo resta solo alle etichette piccole */
+.tw-display{font-family:var(--tw-font);font-stretch:70%;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:.95}
+.tw-code{font-family:var(--tw-font);font-stretch:70%;font-weight:800;letter-spacing:.02em;color:var(--tw-figure);line-height:1;overflow-wrap:break-word;word-break:normal}
+.tw-fig{font-family:var(--tw-cond);font-weight:600;color:var(--tw-figure);letter-spacing:.03em}
+
+/* ---------- coupon: il componente firma ---------- */
+.tw-coupon{position:relative;background:var(--tw-coupon);border:1px solid var(--tw-rule);border-radius:var(--tw-r);box-shadow:var(--tw-shadow)}
+.tw-coupon-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--tw-rule);font-family:var(--tw-cond);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-ink)}
+.tw-perf{position:relative;height:0;border-top:2px dashed var(--tw-rule);margin:0 12px}
+.tw-perf::before,.tw-perf::after{content:"";position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--tw-ground);border:1px solid var(--tw-rule)}
+.tw-perf::before{left:-20px;clip-path:inset(0 0 0 50%)}
+.tw-perf::after{right:-20px;clip-path:inset(0 50% 0 0)}
+.tw-carbon{background:var(--tw-carbon);color:var(--tw-carbon-ink);border-color:transparent}
+.tw-void{position:relative}
+.tw-void::after{content:"VOID";position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-9deg);font-family:var(--tw-cond);font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--tw-red-ink);border:3px solid currentColor;border-radius:3px;padding:1px 8px;opacity:.85;pointer-events:none}
+
+/* ---------- icone: tratto unico 1.75px, disegnate in SVG ---------- */
+.ic{display:inline-block;width:20px;height:20px;flex:none;vertical-align:-4px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-home{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
+.ic-trip{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V4h6v3M3 12h18'/%3E%3C/svg%3E")}
+.ic-ticket{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3Cpath d='M14 7v10' stroke-dasharray='2 2'/%3E%3C/svg%3E")}
+.ic-swap{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14l-4-4M20 16H6l4 4'/%3E%3C/svg%3E")}
+.ic-plane{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 13.5 3 11l1.5-1.5 7 1L16 6c1-1 3-1.5 3.5-1s0 2.5-1 3.5l-4.5 4.5 1 7L13.5 21 11 13.5'/%3E%3C/svg%3E")}
+.ic-sun{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E")}
+.ic-moon{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z'/%3E%3C/svg%3E")}
+.ic-phone{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='2.5'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E")}
+.ic-gear{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E")}
+.ic-menu{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")}
+.ic-close{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+.ic-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+.ic-back{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")}
+.ic-next{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+.ic-list{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E")}
+.ic-bolt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E")}
+.ic-train{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='14' rx='3'/%3E%3Cpath d='M5 11h14M9 21l-2 0M8 17l-2 4M16 17l2 4M9 14h.01M15 14h.01'/%3E%3C/svg%3E")}
+.ic-bed{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5v14M3 14h18v5M21 14v-3a3 3 0 0 0-3-3h-7v6'/%3E%3Ccircle cx='7' cy='10.5' r='1.8'/%3E%3C/svg%3E")}
+.ic-doc{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.5h8l4 4V21.5H6z'/%3E%3Cpath d='M14 2.5v4h4M9 12h6M9 16h6'/%3E%3C/svg%3E")}
+.ic-camera{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M3 8h4l2-3h6l2 3h4v12H3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.ic-edit{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E")}
+.ic-download{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
+.ic-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ic-help{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01'/%3E%3C/svg%3E")}
+.ic-users{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6'/%3E%3C/svg%3E")}
+.ic-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")}
+.ic-trash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14'/%3E%3C/svg%3E")}
+.ic-sync{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4'/%3E%3C/svg%3E")}
+.ic-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E")}
+.ic-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.ic-car{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 16v-4l2.5-5h13L21 12v4z'/%3E%3Ccircle cx='7.5' cy='16.5' r='2'/%3E%3Ccircle cx='16.5' cy='16.5' r='2'/%3E%3C/svg%3E")}
+.ic-bus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='15' rx='2'/%3E%3Cpath d='M4 11h16M7 21v-3M17 21v-3M8 15h.01M16 15h.01'/%3E%3C/svg%3E")}
+
+/* ---------- barra suite in basso (stessa in tutte e tre le app) ---------- */
+.appnav{background:var(--tw-nav)!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;box-shadow:0 -6px 18px -10px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+.appnav a,.appnav button,.appnav>span{color:var(--tw-nav-ink)!important;background:transparent!important;font-family:var(--tw-cond)!important;font-weight:700!important;font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase!important;min-height:48px}
+.appnav .on,.appnav [aria-current="page"]{color:var(--tw-nav-on)!important}
+.appnav .ai{font-size:0!important;line-height:0}
+.appnav .ai.ic{width:22px;height:22px;display:block;margin:0 auto 4px}
+
+/* ---------- pulsanti base ---------- */
+.tw-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--tw-r);font-family:var(--tw-cond);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--tw-rule-strong);background:transparent;color:var(--tw-ink);cursor:pointer}
+.tw-btn-primary{background:var(--tw-red);border-color:var(--tw-red);color:var(--tw-on-red)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- testata comune: stessa in tutte e tre le app ---------- */
+.tw-shell{background:var(--tw-nav);color:#F2F2F0;border-bottom:3px solid var(--tw-red)}
+.tw-mark{font-family:var(--tw-font);font-stretch:70%;font-weight:800;font-size:30px;letter-spacing:.01em;text-transform:uppercase;line-height:1;color:#F2F2F0}
+.tw-mark b{color:var(--tw-nav-on);font-weight:800}
+.tw-mark small{display:inline-block;margin-left:10px;font-family:var(--tw-cond);font-weight:700;font-size:13px;letter-spacing:.14em;color:#B9C2DC;vertical-align:middle}
+.tw-sync{font-family:var(--tw-cond);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B9C2DC}

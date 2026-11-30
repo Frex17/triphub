@@ -3,277 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#16233d">
+<meta name="theme-color" content="#0D1B3D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>FlightScan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>(function(){var ua=navigator.userAgent;var os=/android/i.test(ua)?"android":((/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":"other");document.documentElement.setAttribute("data-os",os);})();</script>
 <style>
   :root{
-    --bg:#ffffff; --surface:#ffffff; --ink:#16202e; --muted:#5d6b80; --line:#e2e8ef;
-    --accent:#a97f2e; --accent-soft:#f3ead5;
-    --rb-ok-bg:#e3f4ec; --rb-ok-fg:#1e7a52;
-    --rb-teso-bg:#faf3dd; --rb-teso-fg:#8a6d1a;
-    --rb-rischio-bg:#fbe6e3; --rb-rischio-fg:#c0463c;
-    --shadow:0 1px 2px rgba(20,32,46,.05), 0 10px 26px rgba(20,32,46,.08);
-    --bar:#a97f2e;
-    --app-bg:linear-gradient(180deg, #ffffff 0%, #eef2f8 55%, #e6ebf3 100%);
-    --app-bg-solid:#e6ebf3;
-    --app-top:#ffffff;
-    --glass:rgba(255,255,255,.6); --glass-brd:rgba(20,30,50,.12);
-  }
-  [data-theme="dark"]{
-    --bg:#0c1526; --surface:#111c30; --ink:#eaf0fb; --muted:#8ba0c6; --line:#2a3a52;
-    --accent:#c6a35a; --accent-soft:#241f12;
-    --rb-ok-bg:#12301f; --rb-ok-fg:#5fd39a;
-    --rb-teso-bg:#2f2712; --rb-teso-fg:#e3bd63;
-    --rb-rischio-bg:#3a2024; --rb-rischio-fg:#ff9a94;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px rgba(0,0,0,.45);
-    --bar:#c6a35a;
-    --app-bg:linear-gradient(180deg, #16233d 0%, #0c1526 55%, #0a0f1c 100%);
-    --app-bg-solid:#0a0f1c;
-    --app-top:#16233d;
-    --glass:rgba(18,28,48,.55); --glass-brd:rgba(255,255,255,.14);
+    --bg:var(--tw-ground); --surface:var(--tw-coupon); --ink:var(--tw-ink); --muted:var(--tw-muted); --line:var(--tw-rule);
+    --accent:var(--tw-red); --accent-ink:var(--tw-red-ink); --fig:var(--tw-figure);
+    --rb-ok-bg:var(--tw-ok-bg); --rb-ok-fg:var(--tw-ok);
+    --rb-teso-bg:var(--tw-warn-bg); --rb-teso-fg:var(--tw-warn);
+    --rb-rischio-bg:var(--tw-bad-bg); --rb-rischio-fg:var(--tw-bad);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%;background-color:var(--app-top)}
-  body{background:var(--app-bg);background-attachment:fixed;color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.45;
-    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 104px);font-variant-numeric:tabular-nums;
-    min-height:100vh;}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--tw-ground);color:var(--tw-ink);font-family:var(--tw-font);line-height:1.45;
+    padding:0 0 calc(env(safe-area-inset-bottom) + 96px);font-variant-numeric:tabular-nums;min-height:100vh}
   .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  button{cursor:pointer}
 
-  header{padding:18px 0 10px;display:flex;align-items:center;gap:12px}
-  .burger{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:11px;
-    font-size:17px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:25px;flex:1}
-  .brand b{color:var(--accent);font-weight:700}
+  /* barra navy */
+  header.shell{padding:env(safe-area-inset-top) 0 0;margin-bottom:16px}
+  .shellin{max-width:520px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+  .brand{flex:1;min-width:0;white-space:nowrap}
+  .burger{width:44px;height:44px;border:1px solid rgba(255,255,255,.4);background:transparent;border-radius:var(--tw-r);color:#fff;display:flex;align-items:center;justify-content:center}
+  .burger .ic{width:22px;height:22px;vertical-align:0}
+  header.shell :focus-visible{outline-color:#fff}
 
-  .demo{background:var(--accent-soft);color:var(--accent);border-radius:10px;font-size:12px;padding:8px 12px;margin:0 0 14px;text-align:center;line-height:1.4}
+  .demo{background:var(--tw-carbon);color:var(--tw-carbon-ink);border-radius:var(--tw-r);font-size:13px;padding:10px 12px;margin:0 0 14px;text-align:center;line-height:1.4}
 
-  .trip{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px 16px;margin-bottom:14px}
-  .trip .dest{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600}
-  .trip .meta{font-size:13px;color:var(--muted);margin-top:2px}
-  .trip .meta b{color:var(--ink);font-weight:600}
+  /* riepilogo viaggio */
+  .trip{position:relative;padding:14px 16px;margin-bottom:14px}
+  .rcbtns{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+  .rcbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--tw-rule-strong);background:transparent;color:var(--tw-ink);font-family:var(--tw-cond);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--tw-r)}
+  .rcbtn:active,.rcbtn.lit{background:var(--tw-ink);color:var(--tw-coupon)}
+  .rcEvent{font-family:var(--tw-cond);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--tw-figure);margin-bottom:10px}
+  .rcRow{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .rclab{font-family:var(--tw-cond);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-muted);min-width:34px;padding-top:7px}
+  .rcchips{display:flex;flex-wrap:wrap;gap:6px}
+  .rcbadge{background:var(--tw-ground);border:1px solid var(--tw-rule);border-radius:var(--tw-r);padding:5px 10px;font-family:var(--tw-cond);font-weight:600;font-size:15px;letter-spacing:.03em;color:var(--tw-figure)}
+  .rcempty{color:var(--tw-muted);font-size:13px;padding-top:6px}
+  .rcMeta{font-size:13px;color:var(--tw-muted);margin-top:4px;border-top:1px dashed var(--tw-rule);padding-top:10px}
+  .rcMeta b{color:var(--tw-ink);font-weight:600}
+  .rcsaved{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .rcflight{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tw-ground);border:1px solid var(--tw-rule);border-radius:var(--tw-r);padding:8px 4px 8px 12px}
+  .rcf-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .rcf-tag{font-family:var(--tw-cond);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--tw-carbon-ink);background:var(--tw-carbon);padding:2px 7px;border-radius:3px}
+  .rcf-route{font-size:22px}
+  .rcf-sub{font-size:12.5px;color:var(--tw-muted);line-height:1.55}
+  .rcflight .x{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--tw-muted);display:flex;align-items:center;justify-content:center}
+  .rcflight .x:active{color:var(--tw-bad)}
 
+  /* tab andata / ritorno */
   .tabs{display:flex;gap:8px;margin:16px 0 6px}
-  .tab{flex:1;text-align:center;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
-    font-family:inherit;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
-  .tab .sub{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
-  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .tab.on .sub{color:var(--bg);opacity:.7}
+  .tab{flex:1;text-align:center;min-height:52px;padding:8px 10px;border-radius:var(--tw-r);border:2px solid var(--tw-rule-strong);background:var(--tw-coupon);
+    font-family:var(--tw-cond);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-ink)}
+  .tab .sub{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--tw-muted);margin-top:1px}
+  .tab.on{background:var(--tw-ink);color:var(--tw-coupon)}
+  .tab.on .sub{color:var(--tw-coupon)}
 
-  .resbar{display:flex;align-items:center;justify-content:space-between;margin:14px 0 14px}
-  .resbar .n{font-size:13px;color:var(--muted)}
-  .sort select{border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink)}
+  .resbar{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+  .resbar .n{font-family:var(--tw-cond);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-muted)}
+  .sort{font-size:13px;color:var(--tw-muted)}
+  .sort select{min-height:44px;border:1px solid var(--tw-rule);border-radius:var(--tw-r);background:var(--tw-field);font-family:inherit;font-size:14px;font-weight:600;color:var(--tw-ink);padding:0 8px}
 
-  /* boarding pass */
-  .pass{position:relative;background:var(--glass);border:1px solid var(--glass-brd);border-radius:15px;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
-    box-shadow:var(--shadow);margin-bottom:18px;opacity:0;transform:translateY(8px);animation:rise .4s ease forwards}
+  /* risultato = coupon */
+  .pass{margin-bottom:18px;opacity:0;transform:translateY(8px);animation:rise .4s ease forwards}
   @keyframes rise{to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.pass{animation:none;opacity:1;transform:none}}
 
-  .ribbon{display:flex;align-items:center;gap:8px;padding:9px 15px;font-size:12.5px;font-weight:600;border-radius:14px 14px 0 0}
+  .ribbon{display:flex;align-items:center;gap:8px;padding:9px 14px;font-family:var(--tw-cond);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:3px 3px 0 0;border-bottom:1px solid var(--tw-rule)}
+  .ribbon .ic{width:18px;height:18px;vertical-align:0}
   .ribbon.ok{background:var(--rb-ok-bg);color:var(--rb-ok-fg)}
   .ribbon.teso{background:var(--rb-teso-bg);color:var(--rb-teso-fg)}
   .ribbon.rischio{background:var(--rb-rischio-bg);color:var(--rb-rischio-fg)}
-  .ribbon .mut{font-weight:500;opacity:.85}
-  .ribbon .fr{margin-left:auto;font-weight:700;letter-spacing:1px;font-size:11px;opacity:.7}
+  .ribbon .mut{font-weight:600}
+  .ribbon .fr{margin-left:auto;letter-spacing:.14em;font-size:12px;background:var(--tw-red);color:var(--tw-on-red);padding:2px 8px;border-radius:3px}
 
   .body{display:flex;position:relative}
-  .main{flex:1;padding:15px 15px 14px;min-width:0}
-  .stub{width:104px;flex-shrink:0;border-left:2px dashed var(--line);padding:14px 10px;
+  .main{flex:1;padding:16px 14px 14px;min-width:0}
+  .stub{width:108px;flex-shrink:0;border-left:2px dashed var(--tw-rule);padding:14px 8px;background:var(--tw-carbon);color:var(--tw-carbon-ink);border-radius:0 0 3px 0;
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px}
-  /* perforation notches */
-  .notch{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--bg);
-    border:1px solid var(--line);right:104px;z-index:2}
+  .notch{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--tw-ground);border:1px solid var(--tw-rule);right:108px;z-index:2}
   .notch.t{top:0;transform:translate(50%,-50%)}
   .notch.b{bottom:0;transform:translate(50%,50%)}
 
   .legrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
   .ep{min-width:0}
-  .ep .code{font-size:26px;font-weight:700;letter-spacing:.5px;line-height:1}
-  .ep .city{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px;white-space:nowrap}
-  .ep .tm{font-size:15px;font-weight:600;margin-top:4px}
+  .ep .code{font-size:44px}
+  .ep .city{font-size:12px;color:var(--tw-muted);font-weight:500;margin-top:3px;white-space:nowrap}
+  .ep .tm{font-size:19px;margin-top:4px}
   .ep.r{text-align:right}
   .mid{text-align:center}
-  .mid .fn{font-size:10.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.3px}
-  .mid .track{position:relative;height:2px;background:var(--line);border-radius:2px}
-  .mid .track::after{content:"";position:absolute;right:0;top:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translate(0,-50%)}
-  .mid .plane{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surface);padding:0 6px;color:var(--accent);font-size:12px;line-height:1}
+  .mid .fn{font-size:13px;margin-bottom:6px}
+  .mid .track{position:relative;height:0;border-top:2px dashed var(--tw-rule)}
+  .mid .plane{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--tw-coupon);padding:0 6px;color:var(--tw-figure);line-height:1;display:block}
+  .mid .plane .ic{width:18px;height:18px;vertical-align:0;transform:rotate(45deg)}
 
-  /* connection = two smaller legs */
-  .pass.conn .ep .code{font-size:19px}
-  .pass.conn .ep .tm{font-size:13px;margin-top:2px}
-  .layover{display:flex;align-items:center;gap:8px;margin:10px 0;padding:6px 11px;background:var(--bg);border-radius:9px;font-size:12px;color:var(--muted);font-weight:600}
-  .layover .base{color:var(--rb-ok-fg);font-weight:700;margin-left:auto;font-size:11px}
-  .footline{font-size:11px;color:var(--muted);margin-top:11px}
+  .pass.conn .ep .code{font-size:32px}
+  .pass.conn .ep .tm{font-size:16px;margin-top:2px}
+  .layover{display:flex;align-items:center;gap:8px;margin:12px 0;padding:8px 11px;background:var(--tw-carbon);border-radius:var(--tw-r);font-size:13px;color:var(--tw-carbon-ink);font-weight:600}
+  .layover .ic{width:16px;height:16px;vertical-align:0}
+  .layover .base{font-family:var(--tw-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--tw-ok);background:var(--tw-ok-bg);padding:1px 6px;border-radius:3px;font-weight:700;margin-left:auto;font-size:12px}
+  .footline{font-family:var(--tw-cond);font-weight:600;letter-spacing:.04em;font-size:13px;color:var(--tw-muted);margin-top:12px}
 
-  .stub .lbl{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--ink);text-transform:uppercase}
-  .stub .via{font-size:10.5px;color:var(--muted);margin-top:1px}
-  .stub .dur{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:var(--ink)}
-  .stub .durlbl{font-size:9px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;margin-bottom:-4px}
-  .barcode{width:100%;height:34px;background-image:repeating-linear-gradient(90deg,var(--bar) 0 2px,transparent 2px 4px,var(--bar) 4px 5px,transparent 5px 8px);opacity:.55;border-radius:2px}
+  .stub .lbl{font-family:var(--tw-cond);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-carbon-ink)}
+  .stub .via{font-size:12.5px;color:var(--tw-carbon-ink);margin-top:1px}
+  .stub .dur{font-family:var(--tw-cond);font-size:24px;font-weight:700;color:var(--tw-carbon-ink);letter-spacing:.02em}
+  .stub .durlbl{font-family:var(--tw-cond);font-size:11px;letter-spacing:.12em;color:var(--tw-carbon-ink);text-transform:uppercase}
+  .barcode{width:72%;height:28px;border-left:2px solid var(--tw-carbon-ink);border-right:8px double var(--tw-carbon-ink)}
 
-  .save{display:block;width:100%;margin-top:12px;border:1px solid var(--accent);background:transparent;color:var(--accent);
-    font-family:inherit;font-weight:600;font-size:13px;border-radius:10px;padding:10px;cursor:pointer}
-  .save.saved{background:var(--accent);color:var(--surface)}
-  [data-theme="dark"] .save.saved{color:var(--bg)}
+  .save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:14px;border:2px solid var(--tw-rule-strong);background:transparent;color:var(--tw-ink);
+    font-family:var(--tw-cond);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--tw-r);padding:0 10px}
+  .save.saved{background:var(--tw-ink);color:var(--tw-coupon)}
 
-  /* drawer */
-  .overlay{position:fixed;inset:0;background:rgba(20,19,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  /* menu e moduli */
+  .overlay{position:fixed;inset:0;background:rgba(6,14,36,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
   .overlay.open{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,350px);background:var(--surface);z-index:50;
-    transform:translateX(100%);transition:transform .28s ease;box-shadow:var(--shadow);overflow-y:auto;
-    padding:22px 20px calc(env(safe-area-inset-bottom) + 26px)}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,350px);background:var(--tw-coupon);border-left:1px solid var(--tw-rule);z-index:50;
+    transform:translateX(100%);transition:transform .28s ease;box-shadow:var(--tw-shadow);overflow-y:auto;
+    padding:0 18px calc(env(safe-area-inset-bottom) + 26px)}
   .drawer.open{transform:none}
-  .dtitle{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600;margin-bottom:4px}
-  .dclose{position:absolute;top:18px;right:18px;width:34px;height:34px;border:1px solid var(--line);background:transparent;border-radius:9px;color:var(--ink);font-size:16px;cursor:pointer}
+  .dtitle{font-family:var(--tw-cond);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:21px 50px 14px 0;margin:0 0 4px;border-bottom:1px solid var(--tw-rule)}
+  .dclose,.mclose{width:44px;height:44px;border:1px solid var(--tw-rule);background:transparent;border-radius:var(--tw-r);color:var(--tw-ink);display:flex;align-items:center;justify-content:center}
+  .dclose{position:absolute;top:10px;right:12px}
+
   .field{margin-top:12px}
-  .field label{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:600}
-  .field input{width:100%;border:none;border-bottom:1.5px solid var(--line);background:transparent;font-family:inherit;font-size:16px;color:var(--ink);padding:6px 0}
-  .field input:focus{outline:none;border-color:var(--accent)}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .triptype{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}
-  .triptype button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;padding:10px 6px;border-radius:9px;cursor:pointer;transition:background .12s,color .12s}
-  .triptype button.on{background:var(--accent);color:#fff}
-  .importbtn{width:100%;margin-top:10px;border:1px solid var(--line);background:linear-gradient(160deg,#1b2942,#111c30);color:var(--ink);font-family:inherit;font-weight:700;font-size:13.5px;border-radius:12px;padding:13px;cursor:pointer;box-shadow:var(--shadow)}
-  .importbtn.gold{border-color:var(--accent);color:var(--accent)}
-  .cerca{width:100%;margin-top:20px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-weight:700;font-size:15px;border-radius:11px;padding:13px;cursor:pointer;letter-spacing:.3px}
-  /* departure-board mono for ticket data */
-  .ep .code{font-family:'Space Mono',monospace;font-weight:700}
-  .ep .tm{font-family:'Space Mono',monospace;font-weight:400}
-  .mid .fn{font-family:'Space Mono',monospace}
-  .stub .dur{font-family:'Space Mono',monospace;font-weight:700}
-  .footline{font-family:'Space Mono',monospace}
-  .status{padding:26px 6px;text-align:center;color:var(--muted);font-size:13.5px}
-  .status .spin{width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}
+  .field label{display:block;font-family:var(--tw-cond);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-muted);margin-bottom:5px}
+  .field>input{width:100%;min-height:44px;border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);background:var(--tw-field);font-family:inherit;font-size:16px;color:var(--tw-ink);padding:8px 12px}
+  .field>input:focus{outline:none;border-color:var(--tw-red);box-shadow:var(--tw-focus)}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .row2 input{min-width:0;width:100%}
+  input[type=date]{text-align:left;-webkit-appearance:none;appearance:none}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+  input[type=date]::-webkit-datetime-edit{padding:0;text-align:left}
+  input[type=date]:invalid::-webkit-datetime-edit{color:var(--tw-muted)}
+  .triptype{display:flex;gap:4px;background:var(--tw-ground);border:1px solid var(--tw-rule);border-radius:var(--tw-r);padding:4px;margin-top:14px;margin-bottom:6px}
+  .field .triptype{margin-top:0}
+  .triptype button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;background:transparent;color:var(--tw-ink);font-family:var(--tw-cond);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;line-height:1.15;border-radius:3px;white-space:nowrap;min-width:0}
+  @media (max-width:420px){.triptype button{font-size:13px;letter-spacing:.04em;padding:4px 3px}}
+  .triptype button.on{background:var(--tw-ink);color:var(--tw-coupon)}
+  .importbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:2px solid var(--tw-rule-strong);background:transparent;color:var(--tw-ink);font-family:var(--tw-cond);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--tw-r);padding:0 12px;white-space:nowrap}
+  .importbtn.gold{background:var(--tw-carbon);color:var(--tw-carbon-ink);border-color:var(--tw-carbon-ink);margin-top:0}
+  .cerca{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:20px;border:2px solid var(--tw-red);background:var(--tw-red);color:var(--tw-on-red);font-family:var(--tw-cond);font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;border-radius:var(--tw-r);padding:0 12px}
+
+  /* stati */
+  #status:empty{display:none}
+  #status:not(.status){padding:22px 6px;text-align:center;color:var(--tw-muted);font-size:14px}
+  .status{padding:26px 6px;text-align:center;color:var(--tw-muted);font-size:14px}
+  .spin{width:22px;height:22px;border:3px solid var(--tw-rule);border-top-color:var(--tw-red);border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .status.err{color:var(--rb-rischio-fg);background:var(--rb-rischio-bg);border-radius:12px;padding:16px;line-height:1.5}
+  .status.err{color:var(--tw-bad);background:var(--tw-bad-bg);border:1px solid var(--tw-bad);border-radius:var(--tw-r);padding:16px;line-height:1.5;text-align:left}
   .status.err b{color:inherit}
-  /* import modal */
-  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:60;width:min(92vw,420px);max-height:80vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s}
+  .imperr{color:var(--tw-bad);background:var(--tw-bad-bg);border:1px solid var(--tw-bad);border-radius:var(--tw-r);padding:14px;font-size:13.5px;line-height:1.5;margin-top:10px}
+  .impmuted{color:var(--tw-muted);font-size:13.5px;text-align:center;padding:18px 6px}
+
+  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:60;width:min(92vw,420px);max-height:80vh;overflow-y:auto;padding:0;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s}
   .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
   #impov{z-index:55}
-  .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .mtitle{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600}
-  .mclose{width:32px;height:32px;border:1px solid var(--line);background:transparent;border-radius:9px;color:var(--ink);font-size:15px;cursor:pointer}
-  .grow{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
-  .grow:active,.grow:hover{border-color:var(--accent)}
-  .grow .gn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
-  .grow .gd{font-size:12.5px;color:var(--muted);margin-top:3px;font-family:'Space Mono',monospace}
-  .grow .gp{font-size:12px;color:var(--accent);font-weight:600;margin-top:4px}
-  .imperr{color:var(--rb-rischio-fg);background:var(--rb-rischio-bg);border-radius:10px;padding:14px;font-size:13px;line-height:1.5}
-  .impmuted{color:var(--muted);font-size:13px;text-align:center;padding:18px}
-  /* empty state */
-  /* collapsible theme */
-  /* autocomplete + chips */
+  .mhead{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 5px 14px;border-bottom:1px solid var(--tw-rule)}
+  .mtitle{font-family:var(--tw-cond);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+  .modal>.field{margin:14px}
+  #impBody{padding:14px}
+  .grow{border:1px solid var(--tw-rule);border-radius:var(--tw-r);padding:12px 13px;margin-bottom:10px;cursor:pointer;min-height:44px;background:var(--tw-coupon)}
+  .grow:active,.grow:hover{border-color:var(--tw-red)}
+  .grow .gn{font-family:var(--tw-cond);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--tw-figure)}
+  .grow .gd{font-family:var(--tw-cond);font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--tw-ink);margin-top:3px}
+  .grow .gp{font-size:12.5px;color:var(--tw-muted);font-weight:600;margin-top:4px}
+
+  /* ricerca = coupon */
+  .panel{margin-bottom:14px}
+  .ptitle{border-radius:3px 3px 0 0}
+  .ptitle .ic{width:18px;height:18px;vertical-align:0;color:var(--tw-figure)}
+  .pb{padding:4px 16px 18px}
+  .pb.first{padding-top:16px;padding-bottom:6px}
+  .panel .tw-perf{margin-top:2px;margin-bottom:6px}
   .ac{position:relative}
-  .acbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1.5px solid var(--line);padding:5px 0}
-  .acbar:focus-within{border-color:var(--accent)}
-  .acbar input{flex:1;min-width:100px;border:none;background:transparent;font-family:inherit;font-size:16px;color:var(--ink);padding:4px 0}
+  .acbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);background:var(--tw-field);padding:0 0 0 12px}
+  .acbar:focus-within{border-color:var(--tw-red);box-shadow:var(--tw-focus)}
+  .acbar input{flex:1;min-width:100px;min-height:42px;border:none;background:transparent;font-family:inherit;font-size:16px;color:var(--tw-ink);padding:0}
   .acbar input:focus{outline:none}
-  .acclear{border:none;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;padding:0 2px;line-height:1;opacity:.55}
-  .acclear:hover{opacity:1}
-  .acdrop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);margin-top:5px;max-height:240px;overflow-y:auto;display:none}
+  .acclear{width:44px;height:44px;border:none;background:transparent;color:var(--tw-muted);display:flex;align-items:center;justify-content:center}
+  .acclear:hover{color:var(--tw-ink)}
+  .acdrop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--tw-coupon);border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);box-shadow:var(--tw-shadow);margin-top:4px;max-height:240px;overflow-y:auto;display:none}
   .acdrop.open{display:block}
-  .acitem{padding:10px 12px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+  .acitem{padding:10px 12px;min-height:44px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--tw-rule)}
   .acitem:last-child{border-bottom:none}
-  .acitem:active{background:var(--bg)}
-  .acitem .acsub{font-size:11.5px;color:var(--muted);font-weight:500}
-  .acitem .ac-code{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
-  .acitem.all{color:var(--accent);font-weight:600;background:var(--accent-soft)}
-  .acitem.all .ac-code{color:var(--accent);opacity:.8}
-  /* recap */
-  .rcEvent{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--accent);margin-bottom:10px}
-  .rcRow{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
-  .rclab{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;min-width:22px;padding-top:5px}
-  .rcchips{display:flex;flex-wrap:wrap;gap:6px}
-  .rcbadge{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;font-family:'Space Mono',monospace}
-  .rcempty{color:var(--muted);font-size:13px;padding-top:4px}
-  .rcMeta{font-size:12.5px;color:var(--muted);margin-top:3px;border-top:1px solid var(--line);padding-top:9px}
-  .rcMeta b{color:var(--ink);font-weight:600}
-  .rcsaved{display:flex;flex-direction:column;gap:7px;flex:1}
-  .rcflight{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-  .rcf-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
-  .rcf-tag{font-size:10px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:5px}
-  .rcf-route{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:var(--ink)}
-  .rcf-sub{font-size:12px;color:var(--muted);line-height:1.55}
-  .rcflight .x{cursor:pointer;opacity:.55;font-weight:700;font-size:13px;color:var(--muted);padding-left:4px}
-  /* homepage search panel */
-  .panel{background:var(--glass);border:1px solid var(--glass-brd);border-radius:16px;box-shadow:var(--shadow);padding:16px 16px 18px;margin-bottom:14px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
-  .ptitle{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-bottom:13px}
-  .trip{position:relative}
-  .rcbtns{display:flex;justify-content:flex-end;gap:7px;margin-bottom:10px}
-  .rcbtn{border:1px solid var(--line);background:transparent;color:var(--accent);font-family:inherit;font-weight:600;font-size:12px;border-radius:8px;padding:5px 10px;cursor:pointer;transition:background .12s,color .12s,border-color .12s,box-shadow .12s}
-  .rcbtn:active,.rcbtn.lit{background:var(--accent);color:var(--bg);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .trow{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;overflow:hidden}
-  .trow-main{flex:1;padding:11px 13px;cursor:pointer}
-  .trow-main:active{background:var(--bg)}
-  .tn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--ink)}
-  .td{font-size:12px;color:var(--muted);margin-top:3px;font-family:'Space Mono',monospace}
-  .trow-x{border:none;border-left:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px;cursor:pointer;padding:0 14px}
-  .trow-x:active{background:var(--bg);color:#F0796E}
-  .tdim{opacity:.7;font-size:11px}
-  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(18px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:11px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90}
+  .acitem:active{background:var(--tw-ground)}
+  .acitem .acsub{font-size:12px;color:var(--tw-muted);font-weight:500}
+  .acitem .ac-code{font-family:var(--tw-cond);font-weight:700;letter-spacing:.06em;font-size:14px;color:var(--tw-figure);white-space:nowrap}
+  .acitem.all{background:var(--tw-carbon);color:var(--tw-carbon-ink);font-weight:600}
+  .acitem.all .ac-code{color:var(--tw-carbon-ink)}
+
+  .trow{display:flex;align-items:stretch;border:1px solid var(--tw-rule);border-radius:var(--tw-r);margin-top:10px;overflow:hidden;background:var(--tw-coupon)}
+  .trow-main{flex:1;padding:11px 13px;cursor:pointer;min-height:44px}
+  .trow-main:active{background:var(--tw-ground)}
+  .tn{font-family:var(--tw-cond);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--tw-figure)}
+  .td{font-family:var(--tw-cond);font-weight:600;font-size:14px;letter-spacing:.03em;color:var(--tw-muted);margin-top:3px}
+  .trow-x{width:48px;border:none;border-left:1px dashed var(--tw-rule);background:transparent;color:var(--tw-muted);display:flex;align-items:center;justify-content:center}
+  .trow-x:active{background:var(--tw-bad-bg);color:var(--tw-bad)}
+  .tdim{font-size:12px}
+  #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(18px);background:var(--tw-ink);color:var(--tw-coupon);padding:11px 18px;border-radius:var(--tw-r);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ---------- adattamento piattaforma (data-os) ---------- */
-  /* iOS: liquid glass anche su menu e modali */
-  html[data-os="ios"] .drawer{background:var(--glass);border-left:1px solid var(--glass-brd);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
-  html[data-os="ios"] .modal{background:var(--glass);border-color:var(--glass-brd);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
-  /* Android: material — superfici piene, niente blur */
-  html[data-os="android"] .panel, html[data-os="android"] .pass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface);border-color:var(--line)}
-
-  .appnav,.tabs{--nav-bg:rgba(255,255,255,.55);--nav-solid:#f7f8fa;--nav-brd:rgba(255,255,255,.55);
-    --nav-mut:#5d6b80;--nav-on:#a97f2e;--nav-on-bg:rgba(169,127,46,.16);--nav-press:rgba(20,30,50,.10)}
-  [data-theme="dark"] .appnav {--nav-bg:rgba(28,38,58,.55);--nav-solid:#151f33;--nav-brd:rgba(255,255,255,.22);
-    --nav-mut:#9db0d0;--nav-on:#d9b878;--nav-on-bg:rgba(198,163,90,.22);--nav-press:rgba(255,255,255,.14)}
-  /* ---- barra app: vetro liquido stile iOS, identica in tutte le pagine ---- */
-  .appnav{position:fixed;left:10px;right:10px;bottom:18px;
-    z-index:70;display:flex;align-items:stretch;gap:2px;padding:5px;
-    border-radius:30px;
-    background:var(--nav-bg);
-    -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
-    border:.5px solid var(--nav-brd);
-    box-shadow:0 8px 32px rgba(0,0,0,.20), 0 1px 3px rgba(0,0,0,.10), inset 0 .5px 0 rgba(255,255,255,.45);
-    transition:transform .3s cubic-bezier(.4,0,.2,1), opacity .22s ease}
-  .appnav.navoff{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
-  .appnav>a,.appnav>button,.appnav>span{
-    -webkit-appearance:none;appearance:none;
-    flex:1 1 0;min-width:0;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    padding:9px 4px;border-radius:24px;text-decoration:none;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-    font-size:10px;font-weight:600;letter-spacing:.01em;line-height:1.1;
-    color:var(--nav-mut);background:transparent;border:0;cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-    transition:background .12s ease, transform .12s ease}
-  .appnav>a.press,.appnav>button.press{background:var(--nav-press);transform:scale(.93)}
-  .appnav .ai{font-size:21px;line-height:1}
-  .appnav>a.on,.appnav>button.on,.appnav>span.on{color:var(--nav-on);background:var(--nav-on-bg)}
-  html[data-os="android"] .appnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--nav-solid)}
+  /* barra app: solo layout, i colori sono in theme.css */
+  .appnav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;padding:0 0 env(safe-area-inset-bottom);transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .22s ease}
+  .appnav.navoff{transform:translateY(100%);opacity:0;pointer-events:none}
+  .appnav>a,.appnav>button,.appnav>span{-webkit-appearance:none;appearance:none;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;text-decoration:none;line-height:1.1;border:0;cursor:pointer}
+  .appnav>a.press,.appnav>button.press{transform:scale(.94)}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
 <div class="overlay" id="impov" onclick="closeImport()"></div>
 <div class="modal" id="impModal" aria-hidden="true">
-  <div class="mhead"><div class="mtitle">Gruppi da Swap Planner</div><button class="mclose" onclick="closeImport()" aria-label="Chiudi">&#10005;</button></div>
+  <div class="mhead"><div class="mtitle">Gruppi da Swap Planner</div><button class="mclose" onclick="closeImport()" aria-label="Chiudi"><span class="ic ic-close" aria-hidden="true"></span></button></div>
   <div id="impBody"></div>
 </div>
 
 
 <div class="overlay" id="setov" onclick="closeSettings()"></div>
 <div class="modal" id="setModal" aria-hidden="true">
-  <div class="mhead"><div class="mtitle">Impostazioni</div><button class="mclose" onclick="closeSettings()" aria-label="Chiudi">&#10005;</button></div>
+  <div class="mhead"><div class="mtitle">Impostazioni</div><button class="mclose" onclick="closeSettings()" aria-label="Chiudi"><span class="ic ic-close" aria-hidden="true"></span></button></div>
   <div class="field"><label>Tema</label>
     <div class="triptype" id="thSeg">
-      <button type="button" data-t="light">☀︎ Chiaro</button>
-      <button type="button" data-t="dark">☾ Scuro</button>
-      <button type="button" data-t="auto">📱 Auto</button>
+      <button type="button" data-t="light"><span class="ic ic-sun" aria-hidden="true"></span> Chiaro</button>
+      <button type="button" data-t="dark"><span class="ic ic-moon" aria-hidden="true"></span> Scuro</button>
+      <button type="button" data-t="auto"><span class="ic ic-phone" aria-hidden="true"></span> Auto</button>
     </div>
   </div>
   <div class="field"><label>Barra di navigazione</label>
@@ -286,57 +244,62 @@
 
 <div class="overlay" id="tdov" onclick="closeTrips()"></div>
 <aside class="drawer" id="tripsDrawer" aria-hidden="true">
-  <button class="dclose" onclick="closeTrips()" aria-label="Chiudi">&#10005;</button>
+  <button class="dclose" onclick="closeTrips()" aria-label="Chiudi"><span class="ic ic-close" aria-hidden="true"></span></button>
   <div class="dtitle">I miei viaggi</div>
-  <button class="importbtn" onclick="newSearch()">&#43; Nuova ricerca</button>
+  <button class="importbtn" onclick="newSearch()"><span class="ic ic-plus" aria-hidden="true"></span> Nuova ricerca</button>
   <div id="tripsList"></div>
 </aside>
 
 <div id="toast"></div>
 
+<header class="shell tw-shell"><div class="shellin">
+  <div class="brand"><span class="tw-mark">Trip<b>Hub</b><small>FlightScan</small></span></div>
+  <button class="burger" onclick="openSettings()" aria-label="Impostazioni"><span class="ic ic-gear" aria-hidden="true"></span></button>
+  <button class="burger" onclick="openTrips()" aria-label="Viaggi salvati"><span class="ic ic-menu" aria-hidden="true"></span></button>
+</div></header>
+
 <div class="wrap">
-  <header>
-    <div class="brand">Flight<b>Scan</b></div>
-    <button class="burger" onclick="openSettings()" aria-label="Impostazioni">&#9881;</button>
-    <button class="burger" onclick="openTrips()" aria-label="Viaggi salvati">&#9776;</button>
-  </header>
 
   <div class="demo" id="demoBanner" style="display:none">Anteprima · dati di esempio. Premi <b>Cerca</b> per gli orari reali (richiede il deploy su Vercel).</div>
 
-  <div class="panel" id="searchPanel">
-    <div class="ptitle">Cerca un volo</div>
-    <button class="importbtn gold" onclick="openImport()">&#8595; Importa un gruppo da Swap Planner</button>
+  <div class="panel tw-coupon" id="searchPanel">
+    <div class="ptitle tw-coupon-head"><span>Cerca un volo</span><span class="ic ic-plane" aria-hidden="true"></span></div>
+    <div class="pb first">
+    <button class="importbtn gold" onclick="openImport()"><span class="ic ic-download" aria-hidden="true"></span> Importa da Swap</button>
     <div class="field"><label>Partenza</label>
       <div class="ac">
-        <div class="acbar"><input id="f-from" autocomplete="off" placeholder="Aeroporto o città"><button class="acclear" id="clear-from" onclick="clearField('from')" style="display:none" aria-label="Cancella">&#10005;</button></div>
+        <div class="acbar"><input id="f-from" autocomplete="off" placeholder="Aeroporto o città"><button class="acclear" id="clear-from" onclick="clearField('from')" style="display:none" aria-label="Cancella"><span class="ic ic-close" aria-hidden="true"></span></button></div>
         <div class="acdrop" id="drop-from"></div>
       </div>
     </div>
     <div class="field"><label>Arrivo</label>
       <div class="ac">
-        <div class="acbar"><input id="f-to" autocomplete="off" placeholder="Aeroporto o città"><button class="acclear" id="clear-to" onclick="clearField('to')" style="display:none" aria-label="Cancella">&#10005;</button></div>
+        <div class="acbar"><input id="f-to" autocomplete="off" placeholder="Aeroporto o città"><button class="acclear" id="clear-to" onclick="clearField('to')" style="display:none" aria-label="Cancella"><span class="ic ic-close" aria-hidden="true"></span></button></div>
         <div class="acdrop" id="drop-to"></div>
       </div>
     </div>
+    </div>
+    <div class="tw-perf" aria-hidden="true"></div>
+    <div class="pb">
     <div class="triptype" id="triptype">
-      <button type="button" data-tt="oneway" onclick="setTripType('oneway')">Solo andata</button>
-      <button type="button" data-tt="round" class="on" onclick="setTripType('round')">Andata e ritorno</button>
-      <button type="button" data-tt="multi" onclick="setTripType('multi')">Multi-tratta</button>
+      <button type="button" data-tt="oneway" onclick="setTripType('oneway')">Andata</button>
+      <button type="button" data-tt="round" class="on" onclick="setTripType('round')">A/R</button>
+      <button type="button" data-tt="multi" onclick="setTripType('multi')">Multi</button>
     </div>
     <div class="row2">
-      <div class="field"><label>Andata</label><input id="f-d1" type="date"></div>
-      <div class="field" id="d2wrap"><label>Ritorno</label><input id="f-d2" type="date"></div>
+      <div class="field"><label>Andata</label><input id="f-d1" type="date" required></div>
+      <div class="field" id="d2wrap"><label>Ritorno</label><input id="f-d2" type="date" required></div>
     </div>
     <div id="multiFields" style="display:none">
       <div class="field"><label>Ritorno · Partenza</label>
         <div class="ac">
-          <div class="acbar"><input id="f-rfrom" autocomplete="off" placeholder="Es. Madrid (MAD)"><button class="acclear" id="clear-rfrom" onclick="clearField('rfrom')" style="display:none" aria-label="Cancella">&#10005;</button></div>
+          <div class="acbar"><input id="f-rfrom" autocomplete="off" placeholder="Es. Madrid (MAD)"><button class="acclear" id="clear-rfrom" onclick="clearField('rfrom')" style="display:none" aria-label="Cancella"><span class="ic ic-close" aria-hidden="true"></span></button></div>
           <div class="acdrop" id="drop-rfrom"></div>
         </div>
       </div>
       <div class="field"><label>Ritorno · Arrivo</label>
         <div class="ac">
-          <div class="acbar"><input id="f-rto" autocomplete="off" placeholder="Es. Bari (BRI)"><button class="acclear" id="clear-rto" onclick="clearField('rto')" style="display:none" aria-label="Cancella">&#10005;</button></div>
+          <div class="acbar"><input id="f-rto" autocomplete="off" placeholder="Es. Bari (BRI)"><button class="acclear" id="clear-rto" onclick="clearField('rto')" style="display:none" aria-label="Cancella"><span class="ic ic-close" aria-hidden="true"></span></button></div>
           <div class="acdrop" id="drop-rto"></div>
         </div>
       </div>
@@ -347,12 +310,13 @@
     </div>
     <div class="field"><label>Quante persone</label><input id="f-pax" type="number" inputmode="numeric" placeholder="Quanti siete"></div>
     <button class="cerca" id="cercaBtn" onclick="doSearch()">Cerca combinazioni</button>
+    </div>
   </div>
 
-  <div class="trip" id="tripCard" style="display:none">
+  <div class="trip tw-coupon" id="tripCard" style="display:none">
     <div class="rcbtns">
-      <button class="rcbtn" onclick="litBtn(this);saveTrip()">&#9733; Salva</button>
-      <button class="rcbtn" onclick="litBtn(this);openSearch()">&#9998; Modifica</button>
+      <button class="rcbtn" onclick="litBtn(this);saveTrip()"><span class="ic ic-ticket" aria-hidden="true"></span> Salva</button>
+      <button class="rcbtn" onclick="litBtn(this);openSearch()"><span class="ic ic-edit" aria-hidden="true"></span> Modifica</button>
     </div>
     <div class="rcEvent" id="rcEvent" style="display:none"></div>
     <div class="rcRow"><span class="rclab">Da</span><div class="rcchips" id="rcFrom"></div></div>
@@ -411,9 +375,9 @@ function applyThemeFS(){
   var p=_fsPref();
   var t=p==="auto"?(_fsSysDark()?"dark":"light"):p;
   document.documentElement.setAttribute("data-theme",t);
-  var mc=document.querySelector('meta[name="theme-color"]'); if(mc) mc.setAttribute("content",t==="dark"?"#16233d":"#ffffff");
+  var mc=document.querySelector('meta[name="theme-color"]'); if(mc) mc.setAttribute("content",t==="dark"?"#060E24":"#0D1B3D");
 }
-function setTheme(t){ try{localStorage.setItem("fs.theme",t);}catch(e){} applyThemeFS();
+function setTheme(t){ try{localStorage.setItem("fs.theme",t);}catch(e){} applyThemeFS(); }
 
 function openSettings(){
   el("setModal").classList.add("open"); el("setov").classList.add("open");
@@ -428,7 +392,6 @@ function syncNavSeg(){
 }
 document.querySelectorAll("#thSeg button").forEach(function(b){ b.onclick=function(){ setTheme(b.dataset.t); document.querySelectorAll("#thSeg button").forEach(function(x){x.classList.toggle("on",x===b);}); }; });
 document.querySelectorAll("#navSeg button").forEach(function(b){ b.onclick=function(){ window.setNavBar(b.dataset.n==="1"); syncNavSeg(); }; });
- }
 if(window.matchMedia){try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(_fsPref()==="auto")applyThemeFS();});}catch(e){}}
 
 // ---- aeroporti ----
@@ -492,7 +455,7 @@ function savedSorted(){
     return (a.opt.totalMin||0)-(b.opt.totalMin||0);
   });
 }
-function savedCard(s){ var o=s.opt, a=o.legs[0], b=o.legs[o.legs.length-1]; var dirTag=(s.key.indexOf("rit_")===0)?"ritorno":"andata"; var typ=(o.type==="direct")?("Diretto \u00B7 "+a.fn):("1 scalo via "+esc(o.via)); return '<div class="rcflight"><div class="rcf-main"><div class="rcf-top"><span class="rcf-tag">'+dirTag+'</span><span class="rcf-route">'+a.from+' \u2192 '+b.to+'</span></div><div class="rcf-sub">'+typ+' \u00B7 '+o.totalLabel+'</div><div class="rcf-sub">'+a.dep+' \u2192 '+b.arr+'</div></div><span class="x" onclick="removeSaved(\''+s.key+'\')">&#10005;</span></div>'; }
+function savedCard(s){ var o=s.opt, a=o.legs[0], b=o.legs[o.legs.length-1]; var dirTag=(s.key.indexOf("rit_")===0)?"ritorno":"andata"; var typ=(o.type==="direct")?("Diretto \u00B7 "+a.fn):("1 scalo via "+esc(o.via)); return '<div class="rcflight"><div class="rcf-main"><div class="rcf-top"><span class="rcf-tag">'+dirTag+'</span><span class="rcf-route tw-code">'+a.from+' \u2192 '+b.to+'</span></div><div class="rcf-sub">'+typ+' \u00B7 '+o.totalLabel+'</div><div class="rcf-sub">'+a.dep+' \u2192 '+b.arr+'</div></div><button type="button" class="x" onclick="removeSaved(\''+s.key+'\')" aria-label="Rimuovi"><span class="ic ic-close" aria-hidden="true"></span></button></div>'; }
 function updateRecap(){
   var panelOpen=el("searchPanel") && el("searchPanel").style.display!=="none";
   var has=SEL.from || SEL.to || IMPORT_EVENT || SAVED.length;
@@ -572,7 +535,7 @@ function renderTripsList(rows){
     var dts=(t.date_out?fmtDate(t.date_out):"")+((t.date_out&&t.date_ret)?" \u2192 ":"")+(t.date_ret?fmtDate(t.date_ret):"");
     var nf=(t.flights||[]).length;
     var meta=[route]; if(dts) meta.push(dts); if(t.pax) meta.push(esc(t.pax)+" pax"); if(nf) meta.push(nf+(nf===1?" volo":" voli"));
-    html+='<div class="trow"><div class="trow-main" onclick="loadTripIdx('+i+')"><div class="tn">'+esc(t.name||route)+'</div><div class="td">'+meta.join(" \u00B7 ")+'</div></div><button class="trow-x" onclick="deleteTripIdx('+i+')" aria-label="Elimina">&#10005;</button></div>';
+    html+='<div class="trow"><div class="trow-main" onclick="loadTripIdx('+i+')"><div class="tn">'+esc(t.name||route)+'</div><div class="td">'+meta.join(" \u00B7 ")+'</div></div><button class="trow-x" onclick="deleteTripIdx('+i+')" aria-label="Elimina"><span class="ic ic-trash" aria-hidden="true"></span></button></div>';
   });
   el("tripsList").innerHTML=html;
 }
@@ -619,8 +582,12 @@ function loadTrip(t){
   flash("Viaggio caricato \u00b7 cerco i voli\u2026");
   if(SEL.from&&SEL.to&&t.date_out){ doSearch(); }   // ricarica i voli in automatico
 }
-async function deleteTripIdx(i){
+function voidThen(el,fn){if(!el)return fn();el.classList.add("tw-void");setTimeout(fn,700);} // timbro VOID visibile per un attimo, poi la cancellazione di sempre
+function deleteTripIdx(i){
   var t=TRIPS[i]; if(!t) return;
+  voidThen(document.querySelectorAll(".trow")[i],function(){ deleteTripNow(t); });
+}
+async function deleteTripNow(t){
   try{ await fetch(SB_TRIPS+"?id=eq."+encodeURIComponent(t.id),{method:"PATCH",headers:sbHeaders({"Content-Type":"application/json"}),body:JSON.stringify({deleted:true,updated_at:new Date().toISOString()})}); }catch(e){}
   if(TRIP_ID===t.id) TRIP_ID=null;
   fetchTrips();
@@ -630,19 +597,19 @@ async function deleteTripIdx(i){
 function ribbon(it){
   var cls=it.later>=3?"ok":(it.later>0?"teso":"rischio");
   var txt=it.later>0 ? it.later+" voli "+it.crit+" ancora oggi <span class=\"mut\">&#183; prossimo "+it.nextT+"</span>" : "Ultimo "+it.crit+" del giorno <span class=\"mut\">&#183; nessuna alternativa</span>";
-  return '<div class="ribbon '+cls+'"><span>&#8635;</span><span>'+txt+'</span><span class="fr">FR</span></div>';
+  return '<div class="ribbon '+cls+'"><span class="ic ic-sync" aria-hidden="true"></span><span>'+txt+'</span><span class="fr">FR</span></div>';
 }
-function endpoint(code,city,tm,right){ return '<div class="ep'+(right?" r":"")+'"><div class="code">'+code+'</div><div class="city">'+esc(city)+'</div><div class="tm">'+tm+'</div></div>'; }
-function leg(l){ return '<div class="legrow">'+endpoint(l.from,l.fromCity,l.dep,false)+'<div class="mid"><div class="fn">'+l.fn+'</div><div class="track"><span class="plane">&#9992;</span></div></div>'+endpoint(l.to,l.toCity,l.arr,true)+'</div>'; }
+function endpoint(code,city,tm,right){ return '<div class="ep'+(right?" r":"")+'"><div class="code tw-code">'+code+'</div><div class="city">'+esc(city)+'</div><div class="tm tw-fig">'+tm+'</div></div>'; }
+function leg(l){ return '<div class="legrow">'+endpoint(l.from,l.fromCity,l.dep,false)+'<div class="mid"><div class="fn tw-fig">'+l.fn+'</div><div class="track"><span class="plane"><span class="ic ic-plane" aria-hidden="true"></span></span></div></div>'+endpoint(l.to,l.toCity,l.arr,true)+'</div>'; }
 function card(it,key){
   var conn=it.type!=="direct", body="";
-  for(var i=0;i<it.legs.length;i++){ body+=leg(it.legs[i]); if(i<it.layovers.length){ var lo=it.layovers[i]; var tag=lo.base?'<span class="base">base &#183; alternative qui</span>':''; body+='<div class="layover"><span>&#8635; scalo '+lo.dur+' a '+esc(lo.at)+'</span>'+tag+'</div>'; } }
+  for(var i=0;i<it.legs.length;i++){ body+=leg(it.legs[i]); if(i<it.layovers.length){ var lo=it.layovers[i]; var tag=lo.base?'<span class="base">base &#183; alternative qui</span>':''; body+='<div class="layover"><span class="ic ic-sync" aria-hidden="true"></span><span>scalo '+lo.dur+' a '+esc(lo.at)+'</span>'+tag+'</div>'; } }
   body+='<div class="footline">'+it.legs[0].fn+' &#183; '+(conn?(it.legs.length+" tratte"):"volo diretto")+'</div>';
   var stubTop=conn?'<div><div class="lbl">1 scalo</div><div class="via">via '+esc(it.via)+'</div></div>':'<div class="lbl">Diretto</div>';
   var stub='<div class="stub">'+stubTop+'<div><div class="durlbl">totale</div><div class="dur">'+it.totalLabel+'</div></div><div class="barcode"></div></div>';
   var sv=savedHas(key);
-  var btn='<button class="save'+(sv?" saved":"")+'" onclick="toggle(\''+key+'\')">'+(sv?"&#10003; Nel viaggio":"+ Salva nel viaggio")+'</button>';
-  return '<div class="pass'+(conn?" conn":"")+'">'+ribbon(it)+'<div class="notch t"></div><div class="notch b"></div><div class="body"><div class="main">'+body+btn+'</div>'+stub+'</div></div>';
+  var btn='<button class="save'+(sv?" saved":"")+'" onclick="toggle(\''+key+'\')">'+(sv?'<span class="ic ic-check" aria-hidden="true"></span> Nel viaggio':'<span class="ic ic-plus" aria-hidden="true"></span> Salva nel viaggio')+'</button>';
+  return '<div class="pass tw-coupon'+(conn?" conn":"")+'">'+ribbon(it)+'<div class="notch t"></div><div class="notch b"></div><div class="body"><div class="main">'+body+btn+'</div>'+stub+'</div></div>';
 }
 function savedHas(key){ for(var i=0;i<SAVED.length;i++){ if(SAVED[i].key===key) return true; } return false; }
 function toggle(key){ var idx=-1; for(var i=0;i<SAVED.length;i++){ if(SAVED[i].key===key){ idx=i; break; } } if(idx>=0){ SAVED.splice(idx,1); } else if(OPTBYKEY[key]){ SAVED.push({key:key, opt:OPTBYKEY[key]}); } render(); updateRecap(); }
@@ -778,12 +745,12 @@ function applyPendingImport(){
 (async function(){ await loadAirports(); openSearch(); applyPendingImport(); })();
 </script>
 <nav class="appnav" id="appNav">
-  <a href="/"><span class="ai">🏠</span>Home</a>
-  <a href="/?go=planner"><span class="ai">🧳</span>Viaggi</a>
-  <a href="/?go=events"><span class="ai">🎟️</span>Eventi</a>
-  <a href="/swap/"><span class="ai">🔄</span>Swap</a>
-  <span class="on"><span class="ai">✈️</span>Voli</span>
-  <a href="/?go=leave"><span class="ai">🌴</span>Ferie</a>
+  <a href="/"><span class="ai ic ic-home" aria-hidden="true"></span>Home</a>
+  <a href="/?go=planner"><span class="ai ic ic-trip" aria-hidden="true"></span>Viaggi</a>
+  <a href="/?go=events"><span class="ai ic ic-ticket" aria-hidden="true"></span>Eventi</a>
+  <a href="/swap/"><span class="ai ic ic-swap" aria-hidden="true"></span>Swap</a>
+  <span class="on" aria-current="page"><span class="ai ic ic-plane" aria-hidden="true"></span>Voli</span>
+  <a href="/?go=leave"><span class="ai ic ic-sun" aria-hidden="true"></span>Ferie</a>
 </nav>
 
 <script>
@@ -812,5 +779,6 @@ function applyPendingImport(){
   document.addEventListener("DOMContentLoaded",window.applyNavBar);
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js");});</script>
 </body>
 </html>

@@ -16,7 +16,6 @@ async function fetchLoc(loc) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "s-maxage=21600, stale-while-revalidate=86400");
   try {

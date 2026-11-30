@@ -6,368 +6,332 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Swap Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var t="auto";try{t=localStorage.getItem("swapplanner.theme")||"auto";}catch(e){}if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
 <script>(function(){var ua=navigator.userAgent;var os=/android/i.test(ua)?"android":((/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":"other");document.documentElement.setAttribute("data-os",os);})();</script>
 <style>
   :root{
-    --night:#0F1E31; --night-2:#16293f;
-    --paper:#F1F2EF; --card:#FFFFFF;
-    --ink:#15212F; --muted:#6B7686; --line:#DCDFD9;
-    --amber:#D99A2B; --amber-bg:#FBF3DF;
-    --green:#1E9E6A; --green-bg:#E4F4EC;
-    --red:#C24B43; --red-bg:#F9E9E7;
-    --gray:#5B6675; --gray-bg:#ECEEF1;
-    --early:#3D7BBF; --early-bg:#E7EFF8;
-    --late:#7A58B5;  --late-bg:#EFE9F8;
-    --clash:#C07A1C; --clash-bg:#FBF1DC;
-    --accent:#0E8F8F; --accent-bg:#E2F1F1;
+    --night:var(--tw-navy); --night-2:var(--tw-navy-2);
+    --paper:var(--tw-ground); --card:var(--tw-coupon);
+    --ink:var(--tw-ink); --muted:var(--tw-muted); --line:var(--tw-rule);
+    --amber:var(--tw-warn); --amber-bg:var(--tw-warn-bg);
+    --green:var(--tw-ok); --green-bg:var(--tw-ok-bg);
+    --red:var(--tw-red-ink); --red-bg:var(--tw-bad-bg);
+    --gray:var(--tw-muted); --gray-bg:#E6E9F1;
+    --early:#1C4F9C; --early-bg:#E1EAF8;
+    --late:var(--tw-figure); --late-bg:#ECE6F7;
+    --clash:#7A4D00; --clash-bg:var(--tw-warn-bg);
+    --accent:#0B5961; --accent-bg:#DCEEEF;
+    --on-badge:#FFFFFF;
+  }
+  html[data-theme="dark"]{
+    --gray-bg:#1F305C;
+    --early:#9EC1F2; --early-bg:#172E59;
+    --late:#D3C5F5; --late-bg:#2A2050;
+    --clash:#F2C46B; --clash-bg:#3A2C10;
+    --accent:#86DAD4; --accent-bg:#0F3A3E;
+    --on-badge:#0A1430;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;overflow-x:hidden}
-  html{-webkit-text-size-adjust:100%;background:#F1F2EF}
-  body{font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45}
-  .cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--tw-font);color:var(--ink);background:var(--paper);line-height:1.45}
+  .cond{font-family:var(--tw-cond);text-transform:uppercase;letter-spacing:.04em}
+  button{color:inherit}
 
-  header.top{
-    background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
-      linear-gradient(165deg,var(--night),var(--night-2));
-    color:#fff;padding:18px 16px 16px;border-bottom:3px solid var(--amber);
-  }
-  header.top .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .bar-r{display:flex;align-items:center;gap:10px}
-  .hamb{display:flex;flex-direction:column;justify-content:center;gap:4px;width:38px;height:34px;padding:0 8px;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;cursor:pointer}
-  .hamb span{display:block;height:2px;background:#E7EEF6;border-radius:2px}
-  .scrim{position:fixed;inset:0;background:rgba(7,14,24,.5);opacity:0;visibility:hidden;transition:opacity .2s ease;z-index:40}
+  /* ---- guscio navy ---- */
+  header.top{padding:14px 16px 14px}
+  header.top .bar{max-width:656px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bar-r{display:flex;align-items:center;gap:12px}
+  .hamb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
+    background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:var(--tw-r);cursor:pointer;color:#fff}
+  .hamb .ic{width:24px;height:24px;vertical-align:0}
+  .scrim{position:fixed;inset:0;background:rgba(6,14,36,.6);opacity:0;visibility:hidden;transition:opacity .2s ease;z-index:40}
   .scrim.open{opacity:1;visibility:visible}
-  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--paper);z-index:50;
-    transform:translateX(100%);transition:transform .22s ease;box-shadow:-8px 0 28px rgba(7,14,24,.25);display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--tw-coupon);color:var(--ink);z-index:50;
+    border-left:1px solid var(--tw-rule);transform:translateX(100%);transition:transform .22s ease;box-shadow:var(--tw-shadow);display:flex;flex-direction:column}
   .drawer.open{transform:translateX(0)}
-  .drawer-h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;
-    background:linear-gradient(165deg,var(--night),var(--night-2));color:#fff;border-bottom:3px solid var(--amber)}
-  .drawer-t{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:20px}
-  .drawer-x{background:rgba(255,255,255,.12);border:0;color:#fff;font-size:16px;font-weight:700;width:34px;height:34px;border-radius:8px;cursor:pointer}
-  .drawer-b{padding:12px 14px 70px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  header.top h1{margin:0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:700;font-size:24px;letter-spacing:.08em}
-  header.top h1 .pl{color:var(--amber);margin-right:6px}
-  .sync{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.05em;
-    padding:4px 9px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;
-    background:rgba(255,255,255,.08);color:#AEBDCE;text-transform:uppercase}
-  .sync .d{width:7px;height:7px;border-radius:50%;background:#7e8da0}
-  .sync.online .d{background:#3ddc8e}
-  .sync.online{color:#bfe9d4}
-  h1 #sync{padding:0;background:none;margin-left:9px;vertical-align:middle}
-  h1 #sync #syncTxt{display:none}
-  h1 #sync .d{width:8px;height:8px}
-  #evLabel{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--amber);letter-spacing:.12em;text-transform:uppercase}
+  .drawer-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;
+    background:var(--tw-navy);color:#fff;border-bottom:3px solid var(--tw-red)}
+  .drawer-t{font-family:var(--tw-cond);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:20px}
+  .drawer-x{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;width:44px;height:44px;border-radius:var(--tw-r);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .drawer-b{padding:12px 14px 70px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);flex:1}
+  header.top h1{margin:0;font-size:30px;font-weight:800}
+  .sync{font-family:var(--tw-cond);font-size:12px;font-weight:700;letter-spacing:.1em;
+    padding:3px 9px;border-radius:var(--tw-r);display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.10);color:#D3DAEC;text-transform:uppercase}
+  .sync .d{width:8px;height:8px;border-radius:50%;background:#AEB8D4}
+  .sync.online .d{background:#5ED69B}
+  .sync.online{color:#C9F0DC}
+  header.top .sync{padding:0;background:none;gap:6px;font-size:11px;letter-spacing:.12em;color:#B9C2DC}
+  header.top .sync.online{color:#C9F0DC}
+  header.top .sync .d{width:7px;height:7px}
+  #evLabel{margin:8px 0 0;font-family:var(--tw-cond);font-size:15px;font-weight:700;color:var(--tw-nav-on);letter-spacing:.12em;text-transform:uppercase}
 
+  .rbadge.tw-code,.fcode.tw-code{color:var(--tw-carbon-ink)}.rbadge.shared.tw-code,.rbadge.ptb.tw-code{color:var(--on-badge)}
+  .dhead .dt.tw-display{letter-spacing:.03em}
+  /* ---- filtri ---- */
   .filters{position:sticky;top:0;z-index:20;background:var(--paper);padding:7px 10px 6px;border-bottom:1px solid var(--line);max-width:100%;overflow:hidden}
-  .chips{display:flex;gap:5px;overflow-x:auto;padding:0 14px 3px 0;-webkit-overflow-scrolling:touch;max-width:100%;scrollbar-width:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 3px 0;-webkit-overflow-scrolling:touch;max-width:100%;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;border:1.5px solid var(--night);background:transparent;border-radius:6px;
-    padding:4px 10px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;
-    font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--night);cursor:pointer;white-space:nowrap}
-  .chip.on{background:var(--night);color:#fff}
-  .chip.ev{border-color:var(--amber);color:#9a6f1f}
-  .chip.ev.on{background:var(--amber);color:#fff}
+  .chip,.exbtn,.seg-sm button{position:relative}
+  .chip::after,.exbtn::after,.seg-sm button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .chip{flex:0 0 auto;border:1px solid var(--tw-rule-strong);background:transparent;border-radius:var(--tw-r);
+    padding:5px 11px;min-height:34px;font-family:var(--tw-cond);text-transform:uppercase;
+    font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--ink);color:var(--paper)}
+  .chip.ev{border-color:var(--amber);color:var(--amber)}
+  .chip.ev.on{background:var(--amber);color:var(--paper)}
   .chip.add{border-style:dashed;color:var(--muted);border-color:var(--muted)}
-  .seg{display:flex;background:#E2E4DF;border-radius:7px;padding:2px;margin:5px 0}
-  .seg button{flex:1;border:0;background:transparent;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;
-    font-weight:700;font-size:13px;letter-spacing:.04em;padding:6px;border-radius:5px;color:var(--night);cursor:pointer}
-  .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(15,30,49,.15)}
-  .seg-sm{display:inline-flex;background:#E2E4DF;border-radius:7px;padding:2px;margin-top:5px;max-width:100%}
-  .seg-sm button{border:0;background:transparent;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;
-    font-weight:600;font-size:12px;letter-spacing:.04em;padding:5px 9px;border-radius:5px;color:var(--night);cursor:pointer}
-  .seg-sm button.on{background:#fff;box-shadow:0 1px 2px rgba(15,30,49,.15)}
+  .seg{display:flex;border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);margin:5px 0;overflow:hidden}
+  .seg button{flex:1;min-height:44px;border:0;background:transparent;font-family:var(--tw-cond);text-transform:uppercase;
+    font-weight:700;font-size:14px;letter-spacing:.1em;padding:6px;color:var(--ink);cursor:pointer}
+  .seg button+button{box-shadow:inset 1px 0 0 var(--tw-rule-strong)}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  .seg-sm{display:inline-flex;border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);margin-top:5px;max-width:100%;overflow:visible}
+  .seg-sm button{border:0;background:transparent;font-family:var(--tw-cond);text-transform:uppercase;
+    font-weight:700;font-size:13px;letter-spacing:.08em;padding:7px 11px;min-height:36px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .seg-sm button+button{box-shadow:inset 1px 0 0 var(--tw-rule-strong)}
+  .seg-sm button.on{background:var(--ink);color:var(--paper)}
+  .seg-sm button .ic{width:16px;height:16px;vertical-align:0}
 
   .wrap{max-width:680px;margin:0 auto;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
 
-  .recap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;margin:12px 0;padding:11px 14px}
-  .rtitle{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;
-    font-weight:700;font-size:15px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-  .ritem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 0;border-top:1px dashed var(--line);flex-wrap:nowrap}
+  /* ---- resoconto: coupon ---- */
+  .recap{background:var(--card);border:1px solid var(--line)!important;border-radius:var(--tw-r);margin:12px 0;padding:0 14px 10px;box-shadow:var(--tw-shadow)}
+  .rtitle{font-family:var(--tw-cond);text-transform:uppercase;letter-spacing:.14em;
+    font-weight:700;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;
+    margin:0 -14px 4px;padding:9px 14px;border-bottom:2px dashed var(--line)}
+  .ritem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line);flex-wrap:nowrap}
   .ritem:first-of-type{border-top:0}
   .ritem .rl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ritem .cact{flex:0 0 auto;display:flex;gap:5px}
-  .ritem.pend{background:var(--amber-bg);border-radius:7px;padding:7px 9px;border-top:0;margin:4px 0}
+  .ritem.pend{background:var(--amber-bg);border-radius:var(--tw-r);padding:4px 8px;border-top:0;margin:4px 0}
   .rwait{font-weight:700;color:var(--amber)}
   .rswap{font-weight:700;color:var(--green)}
-  .rmeta{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);white-space:nowrap}
-  .rpill{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px}
+  .rmeta{font-family:var(--tw-cond);font-weight:700;letter-spacing:.04em;font-size:13px;color:var(--tw-figure);white-space:nowrap}
+  .rpill{font-family:var(--tw-cond);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--tw-r)}
   .rpill.al{background:var(--gray-bg);color:var(--gray)}
   .rpill.vto{background:var(--green-bg);color:var(--green)}
   .rpill.skip{background:var(--gray-bg);color:var(--muted)}
-  .rsec{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .rsec{margin-top:10px;border:1px solid var(--line);border-radius:var(--tw-r);overflow:hidden}
   .rsec:first-of-type{margin-top:6px}
-  .rsec-h{display:flex;align-items:center;justify-content:space-between;font-family:"Barlow Condensed",sans-serif;
-    text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:14px;padding:7px 12px}
-  .rsec-n{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;opacity:.85}
-  .rsec.pend{border-color:#E7CF96}
+  .rsec-h{display:flex;align-items:center;justify-content:space-between;font-family:var(--tw-cond);
+    text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:13px;padding:7px 12px}
+  .rsec-h .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+  .rsec-n{font-family:var(--tw-cond);font-size:16px;font-weight:700;letter-spacing:.04em}
   .rsec.pend .rsec-h{background:var(--amber-bg);color:var(--amber)}
-  .rsec.done{border-color:#BCE3CE}
   .rsec.done .rsec-h{background:var(--green-bg);color:var(--green)}
   .rsec-b{padding:4px 12px 10px}
   .rday{margin:8px 0 2px}
-  .rday-h{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--muted);background:var(--gray-bg);border:1px solid var(--line);border-radius:5px;padding:3px 8px;margin-bottom:4px}
-  body.dark .rsec.pend{border-color:#5a4a26}
-  body.dark .rsec.done{border-color:#235340}
-  .rsolved{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.02em;
-    color:var(--green);background:var(--green-bg);border-radius:6px;padding:5px 9px;margin-bottom:7px;display:inline-block}
+  .rday-h{display:inline-block;font-family:var(--tw-cond);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--tw-figure);background:var(--tw-carbon);border-radius:var(--tw-r);padding:2px 8px;margin-bottom:4px}
+  .rsolved{font-family:var(--tw-cond);font-size:14px;font-weight:700;letter-spacing:.04em;
+    color:var(--green);background:var(--green-bg);border-radius:var(--tw-r);padding:5px 9px;margin-bottom:7px;display:inline-block}
+  .rsolved .ic,.free .ic,.clashnote .ic,.rwait .ic,.pill .ic,.state .ic,.legendrow .ic{width:15px;height:15px;vertical-align:-3px}
 
-  .day{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;position:relative;box-shadow:0 1px 3px rgba(15,30,49,.06)}
-  .dhead{padding:10px 16px 9px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--line)}
-  .dhead .dt{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:700;font-size:19px;letter-spacing:.08em;color:var(--night)}
-  .dhead .dt small{color:var(--muted);font-size:13px;margin-right:6px}
-  .dhead-r{display:flex;align-items:center;gap:7px;flex-shrink:0}
-  .exbtn{border:1px solid var(--line);background:#fff;color:var(--muted);font-family:"IBM Plex Mono",monospace;
-    font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap}
-  .exbtn.on{background:var(--night);color:#fff;border-color:var(--night)}
-  .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
-  .tag.todo{background:var(--amber-bg);color:#9a6f1f}
+  /* ---- giorno / persona: coupon con testa a linguetta ---- */
+  .day{background:var(--card);border:1px solid var(--line);border-radius:var(--tw-r);margin:14px 0;position:relative;box-shadow:var(--tw-shadow)}
+  .dhead{padding:6px 14px;min-height:48px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--line)}
+  .dhead .dt{font-size:26px;color:var(--tw-figure)}
+  .dhead .dt small{color:var(--muted);font-size:13px;letter-spacing:.12em;margin-right:8px}
+  .dhead-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .exbtn{border:1px solid var(--tw-rule-strong);background:transparent;color:var(--ink);font-family:var(--tw-cond);
+    font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 9px;min-height:30px;border-radius:var(--tw-r);cursor:pointer;white-space:nowrap}
+  .exbtn.on{background:var(--ink);color:var(--paper)}
+  .tag{font-family:var(--tw-cond);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:var(--tw-r)}
+  .tag.todo{background:var(--amber-bg);color:var(--amber)}
   .tag.done{background:var(--green-bg);color:var(--green)}
   .day::before,.day::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;
-    background:var(--paper);border:1px solid var(--line);top:38px}
+    background:var(--paper);border:1px solid var(--line);top:39px}
   .day::before{left:-9px;border-left-color:transparent}
   .day::after{right:-9px;border-right-color:transparent}
-  .dbody{padding:6px 16px 13px}
-  .free{font-size:13px;color:var(--muted);padding:8px 0 3px}
-  .worker{padding:12px 0;border-bottom:1px solid #EDEEE9}
+  .dbody{padding:4px 14px 12px}
+  .free{font-size:13.5px;color:var(--muted);padding:8px 0 3px}
+  .worker{padding:10px 0;border-bottom:1px solid var(--line)}
   .worker:last-child{border-bottom:0}
-  .whead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .whead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
   .who{font-weight:700;font-size:15.5px}
-  .pill{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:4px;letter-spacing:.03em}
+  .pill{font-family:var(--tw-cond);font-size:13px;font-weight:700;padding:2px 8px;border-radius:var(--tw-r);letter-spacing:.08em;text-transform:uppercase}
   .pill.early{background:var(--early-bg);color:var(--early)}
   .pill.late{background:var(--late-bg);color:var(--late)}
-  .pill.warn{background:#F0F1ED;color:#8a93a0}
-  .pill.pendp{background:var(--amber-bg);color:#9a6f1f}
+  .pill.warn{background:var(--gray-bg);color:var(--muted)}
+  .pill.pendp{background:var(--amber-bg);color:var(--amber)}
 
-  .pool{border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin:7px 0;background:#FBFBF9}
-  .pool.shared{border-color:#E7C788;background:var(--clash-bg)}
-  .pool.ptpool{border-color:#BFDCDC;background:var(--accent-bg)}
-  .ptop{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-  .rbadge{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11px;background:var(--night);color:#fff;border-radius:4px;padding:2px 8px;letter-spacing:.05em}
-  .rbadge.shared{background:var(--clash)}
-  .rbadge.ptb{background:var(--accent)}
-  .ptag{font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:700;color:var(--clash);text-transform:uppercase;letter-spacing:.08em}
+  .pool{border:1px solid var(--line);border-radius:var(--tw-r);padding:6px 10px;margin:6px 0;background:var(--paper)}
+  .pool.shared{border-color:var(--clash);background:var(--clash-bg)}
+  .pool.ptpool{border-color:var(--accent);background:var(--accent-bg)}
+  .ptop{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .rbadge{font-size:17px;background:var(--tw-carbon);color:var(--tw-carbon-ink);border-radius:var(--tw-r);padding:1px 8px}
+  .rbadge.shared{background:var(--clash);color:var(--on-badge)}
+  .rbadge.ptb{background:var(--accent);color:var(--on-badge)}
+  .ptag{font-family:var(--tw-cond);font-size:13px;font-weight:700;color:var(--clash);text-transform:uppercase;letter-spacing:.1em}
   .ptag.t{color:var(--accent)}
 
-  .cand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #EFF0EB;flex-wrap:nowrap}
+  .cand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid var(--line);flex-wrap:nowrap}
   .cand:first-of-type{border-top:0}
-  .cname{font-size:13.5px;font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cname .role{font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:500;color:#98A1AD;margin-left:5px;letter-spacing:.02em}
+  .cname{font-size:14px;font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cname .role{font-family:var(--tw-cond);font-size:13px;font-weight:700;color:var(--tw-figure);margin-left:6px;letter-spacing:.06em}
   .cact{display:flex;gap:4px;align-items:center;flex-shrink:0;flex-wrap:nowrap;justify-content:flex-end}
-  .mini{border:0;cursor:pointer;font-weight:700;font-size:12px;border-radius:6px;padding:6px 8px;line-height:1;font-family:"IBM Plex Sans",sans-serif}
+  .mini{border:1px solid currentColor;cursor:pointer;font-weight:700;font-size:13px;border-radius:var(--tw-r);padding:0 10px;min-width:44px;min-height:44px;line-height:1;
+    font-family:var(--tw-cond);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center}
+  .mini .ic{width:20px;height:20px;vertical-align:0}
   .mini.ok{background:var(--green-bg);color:var(--green)}
   .mini.no{background:var(--red-bg);color:var(--red)}
-  .mini.pend{background:var(--amber-bg);color:#9a6f1f}
-  .mini.undo{background:var(--gray-bg);color:var(--night)}
-  .mini.alx{background:var(--gray-bg);color:var(--gray)}
+  .mini.pend{background:var(--amber-bg);color:var(--amber)}
+  .mini.undo{background:transparent;color:var(--ink);border-color:var(--tw-rule)}
+  .mini.alx{background:var(--gray-bg);color:var(--ink);border-color:var(--tw-rule)}
   .mini.vtox{background:var(--green-bg);color:var(--green)}
-  .mini.skipx{background:#F0F1ED;color:#8a93a0}
-  .cand.resolved .cname{color:#A0A8B2}
+  .mini.skipx{background:transparent;color:var(--muted);border-color:var(--tw-rule)}
+  .cand.resolved .cname{color:var(--muted)}
   .cand.resolved.declined .cname{text-decoration:line-through}
-  .cand.locked .cname{color:#A8B0BA}
-  .state{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:4px;letter-spacing:.02em}
+  .cand.locked .cname{color:var(--muted)}
+  .state{font-family:var(--tw-cond);font-size:13px;font-weight:700;padding:2px 8px;border-radius:var(--tw-r);letter-spacing:.08em;text-transform:uppercase}
   .state.secured{background:var(--green-bg);color:var(--green)}
-  .state.declined{background:#F0F1ED;color:#8a93a0}
-  .state.lock{background:#F0F1ED;color:#8a93a0}
-  .nonecand{font-size:12.5px;color:var(--muted);padding:4px 0}
-  .cover{font-size:12px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-  .clashnote{margin:9px 0 0;font-size:12.5px;color:#8e5d12;font-weight:600;background:var(--clash-bg);border:1px dashed #E0BE7C;border-radius:8px;padding:8px 11px}
+  /* VOID: lo stato "no" e' timbrato in rosso, non sparisce */
+  .state.declined{background:transparent;color:var(--tw-red-ink);border:2px solid currentColor;transform:rotate(-6deg);letter-spacing:.14em;padding:0 7px}
+  .state.lock{background:var(--gray-bg);color:var(--muted)}
+  .nonecand{font-size:13px;color:var(--muted);padding:4px 0}
+  .cover{font-size:13px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .clashnote{margin:9px 0 0;font-size:13px;color:var(--amber);font-weight:600;background:var(--clash-bg);border:1px dashed var(--clash);border-radius:var(--tw-r);padding:8px 11px}
 
-  .legendrow{display:flex;gap:14px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin:12px 4px 0;text-transform:uppercase;letter-spacing:.03em}
-  .legendrow .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0}
-  details.panel>summary{cursor:pointer;list-style:none;padding:12px 16px;
-    font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;
-    font-weight:700;font-size:15px;color:var(--night);display:flex;justify-content:space-between;align-items:center}
+  .legendrow{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--tw-cond);font-weight:700;font-size:13px;color:var(--muted);margin:12px 4px 0;text-transform:uppercase;letter-spacing:.08em}
+  .legendrow .dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--tw-r);margin:12px 0;box-shadow:var(--tw-shadow)}
+  details.panel>summary{cursor:pointer;list-style:none;padding:10px 16px;min-height:48px;
+    font-family:var(--tw-cond);text-transform:uppercase;letter-spacing:.14em;
+    font-weight:700;font-size:14px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  details.panel[open]>summary{border-bottom:2px dashed var(--line)}
   details.panel>summary::-webkit-details-marker{display:none}
-  details.panel>summary::after{content:"▾";color:var(--muted)}
-  details.panel[open]>summary::after{content:"▴"}
+  details.panel>summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}
+  details.panel[open]>summary::after{transform:rotate(225deg);margin-top:3px}
   .pcont{padding:0 16px 16px}
-  label.fld{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:12px 0 4px}
-  input[type=text],input[type=date],input[type=number]{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:"IBM Plex Sans",sans-serif;color:var(--ink);background:#fff}
-  input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  label.fld{display:block;font-family:var(--tw-cond);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:12px 0 4px}
+  input[type=text],input[type=date],input[type=number],select{width:100%;min-width:0;min-height:44px;padding:8px 11px;border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r);font-size:15px;font-family:var(--tw-font);color:var(--ink);background:var(--tw-field)}
+  input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--tw-red);outline-offset:1px;box-shadow:var(--tw-focus);border-color:var(--tw-red)}
   .row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1 1 130px;min-width:0}
-  input[type=date]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:9px 6px;font-size:13.5px;text-align:center;-webkit-appearance:none;appearance:none}
-  input[type=date]::-webkit-date-and-time-value{text-align:center;margin:0}
-  input[type=date]::-webkit-calendar-picker-indicator{margin-left:2px;padding:0;width:14px}
-  .btn{border:0;cursor:pointer;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding:9px 14px;border-radius:8px;font-size:14px}
-  .btn-ghost{background:var(--gray-bg);color:var(--night)}
-  .btn-danger{background:var(--red-bg);color:var(--red)}
-  .frow{display:flex;gap:7px;align-items:center;margin:7px 0}
-  .frow .c{flex:0 0 90px}.frow .c input{font-family:"IBM Plex Mono",monospace;font-size:13px;text-transform:uppercase}
-  .frow .n{flex:1}.frow .r{flex:0 0 56px}
-  .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+  input[type=date]{width:100%;min-width:0;max-width:100%;padding:8px 11px;font-size:15px;text-align:left;-webkit-appearance:none;appearance:none;font-family:var(--tw-font);color:var(--ink)}
+  input[type=date]:invalid,input[type=date]:not([value]){color:var(--muted)}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  input[type=date]::-webkit-calendar-picker-indicator{margin-left:2px;padding:0;width:16px}
+  .btn{border:2px solid var(--tw-rule-strong);cursor:pointer;font-family:var(--tw-cond);text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:0 16px;min-height:44px;border-radius:var(--tw-r);font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink)}
+  .btn .ic{width:18px;height:18px;vertical-align:0}
+  .btn-pri{background:var(--tw-red);border-color:var(--tw-red);color:var(--tw-on-red)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-danger{background:transparent;color:var(--red);border-color:var(--red)}
+  .btn-quiet{border-color:transparent;color:var(--muted)}
+  .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
   .calibrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
-  table.swap{width:100%;border-collapse:collapse;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:11px}
-  table.swap th,table.swap td{border:1px solid var(--line);padding:4px;text-align:center}
-  table.swap th{background:#F2F3EF;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em}
-  .crow{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:8px 0;background:#FBFBF9}
-  .crow-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
-  .cperson{display:flex;gap:5px;align-items:center;padding:3px 0;border-top:1px solid #EFF0EB}
+  table.swap{width:100%;border-collapse:collapse;margin-top:8px;font-family:var(--tw-cond);font-weight:600;font-size:13px;color:var(--tw-figure);letter-spacing:.03em}
+  table.swap th,table.swap td{border:1px solid var(--line);padding:3px;text-align:center}
+  table.swap th{background:var(--tw-carbon);color:var(--tw-carbon-ink);text-transform:uppercase;font-size:13px;letter-spacing:.1em}
+  .swap td.r{background:var(--tw-carbon);color:var(--tw-carbon-ink);font-weight:700}
+  .crow{border:1px solid var(--line);border-radius:var(--tw-r);padding:6px 10px;margin:8px 0;background:var(--paper)}
+  .crow-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .cperson{display:flex;gap:5px;align-items:center;padding:3px 0;border-top:1px solid var(--line)}
   .cperson:first-of-type{border-top:0}
-  .cperson .cp-name{flex:1 1 auto;min-width:0;padding:6px 8px;font-size:13px}
-  .cperson select{flex:0 0 auto;padding:6px 4px;border:1px solid var(--line);border-radius:7px;font-size:11.5px;font-family:"IBM Plex Sans",sans-serif;background:#fff;color:var(--ink);max-width:38%}
+  .cperson .cp-name{flex:1 1 auto;min-width:0;padding:6px 8px;font-size:14px}
+  .cperson select{flex:0 0 auto;padding:6px 4px;font-size:13px;max-width:38%;width:auto}
   .cperson .cp-role{width:74px}
   .cperson .cp-flag{width:96px}
-  .cperson .cp-del{flex:0 0 auto;padding:6px 8px}
-  .swap td.r{background:#F8F9F6;font-weight:600}
+  .cperson .cp-del{flex:0 0 auto;padding:0 10px}
   @media (prefers-reduced-motion: no-preference){
-    .day{transition:box-shadow .15s ease}
-    .day:hover{box-shadow:0 3px 10px rgba(15,30,49,.1)}
+    .wgrow:active{transform:scale(.99)}
   }
-  /* gruppi nel menu */
+  /* ---- benvenuto e gruppi ---- */
+  #welcome{padding:20px 14px 36px;max-width:420px;margin:0 auto}
+  #welcome .tw-coupon-head{font-size:13px}
+  #wForm .wf-b{padding:4px 14px 16px}
+  #wForm .tw-perf{margin:14px 12px 4px}
+  .w-col{text-align:left}
+  .w-lab{display:block;font-family:var(--tw-cond);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+  .w-2{display:flex;gap:10px;margin-top:10px}.w-2>div{flex:1;min-width:0}
+  .w-full{width:100%;margin-top:16px}
   .wchips{display:flex;flex-wrap:wrap;gap:8px}
-  .wchip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-    padding:10px 15px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
-  .wchip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .wglab{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+  .wchip{border:1px solid var(--tw-rule-strong);background:var(--card);border-radius:var(--tw-r);
+    padding:0 14px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit}
+  .wchip.on{background:var(--ink);color:var(--paper)}
+  .wglab{font-family:var(--tw-cond);font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
   .wgrow{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;
-    border:1.5px solid var(--line);background:var(--card);border-radius:11px;
-    padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;text-align:left}
-  .wgrow:active{transform:scale(.99)}
-  .wgrow .wgn{font-size:15px;font-weight:700;color:var(--ink)}
-  .wgrow .wgd{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
-  .grow{display:flex;align-items:stretch;gap:6px;width:100%;
-    border:1.5px solid var(--line);background:var(--card);border-radius:9px;margin-bottom:6px;overflow:hidden}
-  .grow.on{border-color:var(--amber);background:var(--amber-bg)}
+    border:1px solid var(--line);background:var(--card);border-radius:var(--tw-r);box-shadow:var(--tw-shadow);
+    padding:10px 14px;min-height:44px;margin-bottom:8px;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink)}
+  .wgrow{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid var(--tw-red)}
+  .wgrow .wgn{font-size:20px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wgrow .wgd{font-size:14px}
+  .wgrow .wgm{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+  .wgrow .wgc{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--tw-cond);font-weight:700}
+  .wgd{font-family:var(--tw-cond);font-weight:600;letter-spacing:.03em;font-size:14px;color:var(--tw-figure)}
+  .w-name{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .w-row{display:flex;gap:8px;margin-top:12px}
+  .w-row input{flex:1;min-width:0;text-transform:uppercase;font-family:var(--tw-cond);font-weight:700;letter-spacing:.08em;color:var(--tw-figure)}
+  .grow{display:flex;align-items:stretch;gap:0;width:100%;
+    border:1px solid var(--line);background:var(--card);border-radius:var(--tw-r);margin-bottom:6px;overflow:hidden}
+  .grow.on{border-color:var(--tw-rule-strong);background:var(--tw-carbon)}
   .grow-main{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-    text-align:left;background:transparent;border:0;padding:9px 12px;cursor:pointer;min-width:0}
-  .grow-del{flex:0 0 auto;width:44px;border:0;border-left:1px solid var(--line);background:transparent;
-    color:var(--red);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .grow-cfg{flex:0 0 auto;width:44px;border:0;border-left:1px solid var(--line);background:transparent;
-    color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .grow-cfg.on{color:var(--amber);background:var(--amber-bg)}
+    text-align:left;background:transparent;border:0;padding:9px 12px;min-height:48px;cursor:pointer;min-width:0;color:inherit}
+  .grow-del,.grow-cfg{flex:0 0 auto;width:48px;border:0;box-shadow:inset 1px 0 0 var(--line);background:transparent;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .grow-del{color:var(--red)}
+  .grow-cfg{color:var(--muted)}
+  .grow-cfg.on{color:var(--tw-carbon-ink);background:var(--tw-carbon)}
   .grow-del:active{background:var(--red-bg)}
-  .grow.on .grow-del,.grow.on .grow-cfg{border-left-color:rgba(217,154,43,.4)}
-  .grow.editing{border-color:var(--amber);border-radius:9px 9px 0 0}
-  .gedit{border:1.5px solid var(--amber);border-top:0;border-radius:0 0 9px 9px;background:var(--card);
+  .grow.editing{border-color:var(--tw-rule-strong);border-radius:var(--tw-r) var(--tw-r) 0 0}
+  .gedit{border:1px solid var(--tw-rule-strong);border-top:0;border-radius:0 0 var(--tw-r) var(--tw-r);background:var(--card);
     margin:-6px 0 8px;padding:12px}
-  body.dark .gedit{background:#16222F}
-  .gname{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:15px;color:var(--ink)}
-  .grow.on .gname{color:#9a6f1f}
-  body.dark .grow.on .gname{color:var(--amber)}
-  .gdate{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted)}
+  .gname{font-size:18px;color:var(--ink)}
+  .grow.on .gname{color:var(--tw-carbon-ink)}
+  .gdate{font-family:var(--tw-cond);font-weight:700;letter-spacing:.06em;font-size:14px;color:var(--tw-figure)}
+  .grow.on .gdate{color:var(--tw-carbon-ink)}
   /* persone del gruppo (crewcode) */
   .frow{display:flex;gap:8px;align-items:center;margin:6px 0}
-  .fcode{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--night);color:#fff;border-radius:5px;padding:5px 9px;flex:0 0 auto}
+  .fcode{font-size:18px;background:var(--tw-carbon);color:var(--tw-carbon-ink);border-radius:var(--tw-r);padding:4px 9px;flex:0 0 auto}
   .fname{font-size:14px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .frost{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);font-weight:500;margin-left:4px}
-  .frow .r{flex:0 0 56px}
-  .frow .btn-danger{flex:0 0 auto;padding:7px 11px}
+  .frost{font-family:var(--tw-cond);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--tw-figure);margin-left:4px}
+  .frow .btn-danger{flex:0 0 auto;padding:0 12px}
 
-  /* ---------- TEMA SCURO ---------- */
-  body.dark{
-    --night:#0B1420; --night-2:#0F1C2B;
-    --paper:#0F1722; --card:#1A2532;
-    --ink:#EAF0F6; --muted:#A6B3C2; --line:#2E3C4B;
-    --amber:#F0B84A; --amber-bg:#3A2D12;
-    --green:#4FD295; --green-bg:#15392A;
-    --red:#F0796E; --red-bg:#3E211E;
-    --gray:#AEBAC8; --gray-bg:#2A3845;
-    --early:#74AEE8; --early-bg:#16293D;
-    --late:#B091E2;  --late-bg:#272043;
-    --clash:#F0B84A; --clash-bg:#3A2D12;
-    --accent:#46D3D3; --accent-bg:#103838;
-  }
-  body.dark{background:var(--paper);color:var(--ink)}
-  body.dark .day,body.dark .recap,body.dark .panel{box-shadow:none}
-  body.dark .day::before,body.dark .day::after{background:var(--paper);border-color:var(--line)}
-  body.dark .pool{background:#111E2B;border-color:#2A3744}
-  body.dark .pool.shared{background:#2E2616;border-color:#544523}
-  body.dark .pool.ptpool{background:#0F2A2C;border-color:#1F4A4A}
-  body.dark input,body.dark select{background:#0E1A26;color:var(--ink);border-color:var(--line)}
-  body.dark .seg,body.dark .seg-sm{background:#1C2937}
-  body.dark .seg button,body.dark .seg-sm button{color:var(--ink)}
-  body.dark .seg button.on,body.dark .seg-sm button.on{background:#30425580;color:#fff}
-  body.dark .chip{color:var(--ink);border-color:#3A4A5B}
-  body.dark .chip.on{background:#fff;color:var(--night)}
-  body.dark .cand{border-top-color:#26333F}
-  body.dark .worker{border-bottom-color:#23303C}
-  body.dark .exbtn{background:#1A2532;color:var(--muted)}
-  body.dark table.swap th{background:#1C2937}
-  body.dark table.swap td{border-color:#2A3744}
-  body.dark .swap td.r{background:#162232}
-  body.dark .crow{background:#13202D;border-color:#2A3744}
-  body.dark .fcode,body.dark .rbadge{background:#2A3845}
-  body.dark .mini.undo{background:#2A3845;color:var(--ink)}
-  body.dark .dhead{border-bottom-color:#2A3744}
-  body.dark details.panel>summary{color:var(--ink)}
-  body.dark .dhead .dt{color:var(--ink)}
-  body.dark .dhead .dt small{color:var(--muted)}
-  body.dark .btn-ghost{color:var(--ink)}
-  body.dark .rtitle{color:var(--ink)}
-  body.dark .clashnote{color:var(--amber)}
-  body.dark .free,body.dark .hint{color:var(--muted)}
-
-  /* ---------- adattamento piattaforma (data-os) ----------
-     iOS: liquid glass sul menu laterale (le tabelle turni restano piene per leggibilità).
-     Android: resta tutto a superfici piene, com'è. */
-  html[data-os="ios"] .drawer{background:rgba(241,242,239,.78);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
-  html[data-os="ios"] body.dark .drawer{background:rgba(15,23,34,.66)}
-
-  .appnav,.tabs{--nav-bg:rgba(255,255,255,.55);--nav-solid:#f7f8fa;--nav-brd:rgba(255,255,255,.55);
-    --nav-mut:#5d6b80;--nav-on:#a97f2e;--nav-on-bg:rgba(169,127,46,.16);--nav-press:rgba(20,30,50,.10)}
-  body.dark .appnav {--nav-bg:rgba(28,38,58,.55);--nav-solid:#151f33;--nav-brd:rgba(255,255,255,.22);
-    --nav-mut:#9db0d0;--nav-on:#d9b878;--nav-on-bg:rgba(198,163,90,.22);--nav-press:rgba(255,255,255,.14)}
-  /* ---- barra app: vetro liquido stile iOS, identica in tutte le pagine ---- */
-  .appnav{position:fixed;left:10px;right:10px;bottom:18px;
-    z-index:70;display:flex;align-items:stretch;gap:2px;padding:5px;
-    border-radius:30px;
-    background:var(--nav-bg);
-    -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
-    border:.5px solid var(--nav-brd);
-    box-shadow:0 8px 32px rgba(0,0,0,.20), 0 1px 3px rgba(0,0,0,.10), inset 0 .5px 0 rgba(255,255,255,.45);
-    transition:transform .3s cubic-bezier(.4,0,.2,1), opacity .22s ease}
-  .appnav.navoff{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+  /* ---- barra suite in basso: navy, piena ---- */
+  .appnav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+    transition:transform .3s ease,opacity .22s ease}
+  .appnav.navoff{transform:translateY(100%);opacity:0;pointer-events:none}
   .appnav>a,.appnav>button,.appnav>span{
-    -webkit-appearance:none;appearance:none;
-    flex:1 1 0;min-width:0;
+    -webkit-appearance:none;appearance:none;flex:1 1 0;min-width:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    padding:9px 4px;border-radius:24px;text-decoration:none;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-    font-size:10px;font-weight:600;letter-spacing:.01em;line-height:1.1;
-    color:var(--nav-mut);background:transparent;border:0;cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-    transition:background .12s ease, transform .12s ease}
-  .appnav>a.press,.appnav>button.press{background:var(--nav-press);transform:scale(.93)}
-  .appnav .ai{font-size:21px;line-height:1}
-  .appnav>a.on,.appnav>button.on,.appnav>span.on{color:var(--nav-on);background:var(--nav-on-bg)}
-  html[data-os="android"] .appnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--nav-solid)}
+    padding:6px 2px;border-radius:var(--tw-r);text-decoration:none;
+    line-height:1.1;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .appnav>a.press,.appnav>button.press{background:rgba(255,255,255,.14)}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<header class="top">
+<header class="top tw-shell">
   <div class="bar">
-    <h1><span class="pl">✈</span>Swap Planner<span class="sync" id="sync" title="Stato sincronizzazione"><span class="d"></span><span id="syncTxt">offline</span></span></h1>
+    <h1 class="tw-mark">Trip<b>Hub</b><small>Swap</small></h1>
     <div class="bar-r">
-      <button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+      <span class="sync tw-sync" id="sync" title="Stato sincronizzazione"><span class="d"></span><span id="syncTxt">offline</span></span>
+      <button class="hamb" id="hambBtn" aria-label="Menu"><span class="ic ic-menu" aria-hidden="true"></span></button>
     </div>
   </div>
   <p id="evLabel" style="display:none">—</p>
 </header>
 
-<div id="welcome" style="text-align:center;padding:48px 24px 40px;">
-  <div style="font-size:44px;line-height:1">✈</div>
-  <h2 style="margin:16px 0 6px;font-size:22px;color:var(--ink)">Pronti per un nuovo planning</h2>
-  <p style="color:var(--muted);font-size:14px;max-width:300px;margin:0 auto 22px;line-height:1.5">Crea un nuovo gruppo qui sotto o riapri uno di quelli esistenti.</p>
-  <div id="wForm" style="max-width:320px;margin:0 auto;text-align:left">
-    <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px">Nome gruppo</label>
-    <input id="wName" placeholder="Es. Mad Cool 2026" style="width:100%;border:1.5px solid var(--muted);border-radius:11px;padding:12px;font-size:15px;font-family:inherit;background:var(--paper);color:var(--ink);box-sizing:border-box">
-    <div style="display:flex;gap:10px;margin-top:12px">
-      <div style="flex:1"><label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px">Dal</label>
-        <input type="date" id="wStart" style="width:100%;border:1.5px solid var(--muted);border-radius:11px;padding:11px;font-size:14px;font-family:inherit;background:var(--paper);color:var(--ink);box-sizing:border-box;min-width:0"></div>
-      <div style="flex:1"><label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px">Al</label>
-        <input type="date" id="wEnd" style="width:100%;border:1.5px solid var(--muted);border-radius:11px;padding:11px;font-size:14px;font-family:inherit;background:var(--paper);color:var(--ink);box-sizing:border-box;min-width:0"></div>
+<div id="welcome">
+  <div id="wForm" class="tw-coupon">
+    <div class="tw-coupon-head"><span>Nuovo gruppo</span></div>
+    <div class="wf-b">
+    <label class="w-lab" for="wName" style="margin-top:10px">Nome gruppo</label>
+    <input id="wName" type="text" placeholder="Es. Mad Cool 2026">
+    <div class="tw-perf"></div>
+    <div class="w-2">
+      <div><label class="w-lab" for="wStart">Dal</label>
+        <input type="date" id="wStart"></div>
+      <div><label class="w-lab" for="wEnd">Al</label>
+        <input type="date" id="wEnd"></div>
     </div>
-    <button id="welcomeNew" style="width:100%;margin-top:16px;background:var(--ink);color:var(--paper);border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer">Crea gruppo</button>
+    <button id="welcomeNew" class="btn btn-pri w-full">Crea gruppo</button>
+    </div>
   </div>
-  <div id="wSetup" style="max-width:320px;margin:22px auto 0;text-align:left;display:none"></div>
-  <div id="wGroups" style="max-width:320px;margin:26px auto 0;text-align:left"></div>
+  <div id="wSetup" class="w-col" style="margin-top:22px;display:none"></div>
+  <div id="wGroups" class="w-col" style="margin-top:26px"></div>
 </div>
 
 <div class="filters" style="display:none">
@@ -389,11 +353,11 @@
   <div id="plan"></div>
 
   <div class="legendrow">
-    <span><i class="dot" style="background:var(--amber-bg);border:1px solid #E7CF96"></i>⏳ attesa</span>
-    <span><i class="dot" style="background:var(--green-bg)"></i>✓ approved · VTO</span>
-    <span><i class="dot" style="background:var(--red-bg)"></i>✕ no</span>
+    <span><i class="dot" style="background:var(--amber-bg);border:1px solid var(--amber)"></i><span class="ic ic-sync" aria-hidden="true"></span> attesa</span>
+    <span><i class="dot" style="background:var(--green-bg)"></i><span class="ic ic-check" aria-hidden="true"></span> approved · VTO</span>
+    <span><i class="dot" style="background:var(--red-bg)"></i><span class="ic ic-close" aria-hidden="true"></span> no</span>
     <span><i class="dot" style="background:var(--gray-bg)"></i>A/L</span>
-    <span><i class="dot" style="background:var(--accent-bg);border:1px solid #BFDCDC"></i>PT part-time</span>
+    <span><i class="dot" style="background:var(--accent-bg);border:1px solid var(--accent)"></i>PT part-time</span>
   </div>
 </div>
 
@@ -401,7 +365,7 @@
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-h">
     <span class="drawer-t">Menu</span>
-    <button class="drawer-x" id="drawerX" aria-label="Chiudi">✕</button>
+    <button class="drawer-x" id="drawerX" aria-label="Chiudi"><span class="ic ic-close" aria-hidden="true"></span></button>
   </div>
   <div class="drawer-b">
   <details class="panel" id="panelGruppi">
@@ -417,9 +381,9 @@
     <div class="pcont">
       <label class="fld">Tema</label>
       <div class="seg-sm" id="themeSeg">
-        <button data-theme="light">☀︎ Chiaro</button>
-        <button data-theme="dark">☾ Scuro</button>
-        <button data-theme="auto">📱 Auto</button>
+        <button data-theme="light"><span class="ic ic-sun" aria-hidden="true"></span> Chiaro</button>
+        <button data-theme="dark"><span class="ic ic-moon" aria-hidden="true"></span> Scuro</button>
+        <button data-theme="auto"><span class="ic ic-phone" aria-hidden="true"></span> Auto</button>
       </div>
 
       <label class="fld" style="margin-top:16px">Barra di navigazione</label>
@@ -429,8 +393,8 @@
       </div>
 
       <label class="fld" style="margin-top:16px">Resoconto</label>
-      <button class="btn btn-ghost" id="copyRecap">⧉ Copia resoconto (per WhatsApp)</button>
-      <p class="hint" style="margin-top:10px">Per modificare un gruppo (nome, date, partecipanti) usa il pulsante ⚙ accanto al gruppo, qui sopra in “Gruppi”.</p>
+      <button class="btn btn-ghost" id="copyRecap">Copia resoconto (per WhatsApp)</button>
+      <p class="hint" style="margin-top:10px">Per modificare un gruppo (nome, date, partecipanti) usa il pulsante <span class="ic ic-gear" aria-hidden="true"></span> accanto al gruppo, qui sopra in “Gruppi”.</p>
     </div>
   </details>
 
@@ -440,8 +404,8 @@
       <p class="hint" style="margin-top:0">Tutti per roster, N1 inclusi. Modificabile: aggiungi chi arriva, togli chi va via. Ruolo e tipo (part-time/flexi) si scelgono dai menu.</p>
       <div id="crew"></div>
       <div class="calibrow" style="margin-top:10px">
-        <button class="btn btn-ghost" id="crewReset">↺ Ripristina elenco di base</button>
-        <span class="sync" id="crewSync" style="background:#ECEEF1;color:var(--muted)"><span class="d"></span><span id="crewSyncTxt">solo locale</span></span>
+        <button class="btn btn-ghost" id="crewReset"><span class="ic ic-sync" aria-hidden="true"></span> Ripristina elenco di base</button>
+        <span class="sync" id="crewSync" style="background:var(--gray-bg);color:var(--muted)"><span class="d"></span><span id="crewSyncTxt">solo locale</span></span>
       </div>
     </div>
   </details>
@@ -727,7 +691,7 @@ function setLeave(f,day,kind){const k=fid(f)+"|"+day;if(kind)leaves[k]=kind;else
 
 /* ---------- supabase ---------- */
 let sb=null,sbReady=false,channel=null;
-function setSync(on){const el=document.getElementById("sync");el.classList.toggle("online",on);document.getElementById("syncTxt").textContent=on?"sync":"offline";}
+function setSync(on){const el=document.getElementById("sync");el.classList.toggle("online",on);document.getElementById("syncTxt").textContent=on?"sincronizzato":"offline";}
 function applyRow(r){
   if(r.status==="AL"||r.status==="VTO"||r.status==="SKIP")leaves[r.person+"|"+r.day]=r.status;
   else if(r.day)decisions[dKey(r.roster,r.person,r.day)]={status:r.status,by:r.by_name,day:r.day};
@@ -885,9 +849,14 @@ function openDrawer(expandGroups){const d=document.getElementById("drawer"),s=do
   if(expandGroups===true){const g=document.getElementById("panelGruppi");if(g)g.open=true;}
   d.classList.add("open");s.classList.add("open");d.setAttribute("aria-hidden","false");}
 function closeDrawer(){const d=document.getElementById("drawer"),s=document.getElementById("scrim");if(!d)return;d.classList.remove("open");s.classList.remove("open");d.setAttribute("aria-hidden","true");}
+function voidThen(el,fn){if(!el)return fn();el.classList.add("tw-void");setTimeout(fn,700);} // timbro VOID visibile per un attimo, poi la cancellazione di sempre
 function deleteGroup(id){
   const e=state.events.find(x=>x.id===id);
   if(!confirm('Eliminare il gruppo "'+((e&&e.name)||"")+'" e le sue scelte?\nSparirà anche dagli altri dispositivi.'))return;
+  const btn=document.querySelector('[data-gdel="'+CSS.escape(id)+'"]');
+  voidThen(btn&&(btn.closest(".grow")||btn.parentElement),()=>deleteGroupNow(id));
+}
+function deleteGroupNow(id){
   state.events=state.events.filter(x=>x.id!==id);
   try{localStorage.removeItem("swapplanner.dec7."+id);}catch(err){}
   if(sbReady){try{sb.from("swap_decisions").delete().eq("event",id);}catch(err){}pushEvent(id,true);}
@@ -899,7 +868,7 @@ function groupEditorHTML(e){
   const codes=(e.participants||[]).slice().sort((a,b)=>((CREW_DB[a]?CREW_DB[a].roster:99)-(CREW_DB[b]?CREW_DB[b].roster:99)));
   const parts=codes.length?codes.map(code=>{
     const d=CREW_DB[code];const nm=d?d.name:code, ros=d?("R"+String(d.roster).padStart(2,"0")):'<span style="color:var(--red)">?</span>';
-    return `<div class="frow"><span class="fcode">${code}</span><span class="fname">${nm} <span class="frost">${ros}</span></span><button class="btn btn-danger" data-pdel="${code}">✕</button></div>`;
+    return `<div class="frow"><span class="fcode tw-code">${code}</span><span class="fname">${nm} <span class="frost tw-fig">${ros}</span></span><button class="btn btn-danger" data-pdel="${code}" aria-label="Rimuovi"><span class="ic ic-close" aria-hidden="true"></span></button></div>`;
   }).join(""):`<p class="hint" style="margin:2px 0 0">Nessun partecipante. Aggiungili col crewcode qui sotto.</p>`;
   return `<div class="gedit">
     <label class="fld">Nome gruppo</label>
@@ -912,7 +881,7 @@ function groupEditorHTML(e){
     <p class="hint" style="margin-top:0">Aggiungi col crewcode (es. AVILXI). Nome e roster li conosce già l'app.</p>
     <div id="partList">${parts}</div>
     <div class="row" style="margin-top:6px;align-items:center">
-      <input type="text" id="newPartCode" placeholder="CREWCODE" style="text-transform:uppercase;font-family:'IBM Plex Mono',monospace">
+      <input type="text" id="newPartCode" placeholder="CREWCODE" style="text-transform:uppercase;font-family:var(--tw-cond)">
       <button class="btn btn-ghost" id="addPart" style="flex:0 0 auto">+ Aggiungi</button>
     </div>
     <div class="row" style="margin-top:12px">
@@ -961,16 +930,16 @@ function showGroupSetup(id){
     const extra=(e.participants||[]).filter(c=>!CREW_DB[c]);
     setup.innerHTML=`
       <div class="wglab">Chi partecipa</div>
-      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px">${escHTML(e.name||"(senza nome)")}</div>
+      <div class="w-name tw-display" style="font-size:22px">${escHTML(e.name||"(senza nome)")}</div>
       <div class="wgd" style="margin-bottom:12px">${pretty(e.start)} → ${pretty(e.end)}</div>
       <div class="wchips">${chips}</div>
       ${extra.length?('<div class="wgd" style="margin-top:8px">Altri: '+extra.map(escHTML).join(", ")+'</div>'):""}
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <input type="text" id="wsCode" placeholder="ALTRO CREWCODE" style="flex:1;min-width:0;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;border:1.5px solid var(--line);border-radius:11px;padding:11px;font-size:14px;background:var(--paper);color:var(--ink);box-sizing:border-box">
-        <button id="wsAdd" style="flex:0 0 auto;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">+</button>
+      <div class="w-row">
+        <input type="text" id="wsCode" placeholder="ALTRO CREWCODE">
+        <button id="wsAdd" class="btn btn-ghost" aria-label="Aggiungi"><span class="ic ic-plus" aria-hidden="true"></span></button>
       </div>
-      <button id="wsOpen" style="width:100%;margin-top:16px;background:var(--ink);color:var(--paper);border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">Apri il gruppo</button>
-      <button id="wsBack" style="width:100%;margin-top:8px;background:transparent;color:var(--muted);border:0;padding:10px;font-size:14px;cursor:pointer;font-family:inherit">Più tardi</button>`;
+      <button id="wsOpen" class="btn btn-pri w-full">Apri il gruppo</button>
+      <button id="wsBack" class="btn btn-quiet w-full" style="margin-top:8px">Più tardi</button>`;
     setup.querySelectorAll(".wchip").forEach(b=>b.onclick=()=>{
       const c=b.dataset.c;e.participants=e.participants||[];
       if(e.participants.includes(c))e.participants=e.participants.filter(x=>x!==c);
@@ -1009,8 +978,8 @@ function renderWelcomeGroups(){
   if(!ordered.length){box.innerHTML="";return;}
   box.innerHTML='<div class="wglab">I tuoi gruppi</div>'+ordered.map(e=>
     `<button class="wgrow" data-g="${e.id}">
-       <span class="wgn">${escHTML(e.name||"(senza nome)")}</span>
-       <span class="wgd">${pretty(e.start)} → ${pretty(e.end)}</span>
+       <span class="wgn tw-display">${escHTML(e.name||"(senza nome)")}</span>
+       <span class="wgm"><span class="wgd tw-fig">${pretty(e.start)} → ${pretty(e.end)}</span><span class="wgc">${(e.participants||[]).length} pers.</span></span>
      </button>`).join("");
   box.querySelectorAll(".wgrow").forEach(b=>b.onclick=()=>{switchEvent(b.dataset.g);window.scrollTo(0,0);});
 }
@@ -1021,11 +990,11 @@ function renderGroups(){
     const open=state.ui.editGroup===e.id;
     return `<div class="grow ${e.id===state.cur?'on':''} ${open?'editing':''}">
       <button class="grow-main" data-g="${e.id}">
-        <span class="gname">${e.name||'(senza nome)'}</span>
-        <span class="gdate">${pretty(e.start)} → ${pretty(e.end)}</span>
+        <span class="gname tw-display">${e.name||'(senza nome)'}</span>
+        <span class="gdate tw-fig">${pretty(e.start)} → ${pretty(e.end)}</span>
       </button>
-      <button class="grow-cfg ${open?'on':''}" data-gcfg="${e.id}" aria-label="Impostazioni gruppo" title="Impostazioni">⚙</button>
-      <button class="grow-del" data-gdel="${e.id}" aria-label="Elimina gruppo" title="Elimina">🗑</button>
+      <button class="grow-cfg ${open?'on':''}" data-gcfg="${e.id}" aria-label="Impostazioni gruppo" title="Impostazioni"><span class="ic ic-gear" aria-hidden="true"></span></button>
+      <button class="grow-del" data-gdel="${e.id}" aria-label="Elimina gruppo" title="Elimina"><span class="ic ic-trash" aria-hidden="true"></span></button>
     </div>`+(open?groupEditorHTML(e):"");
   }).join("");
   gl.querySelectorAll(".grow-main").forEach(b=>b.onclick=()=>{switchEvent(b.dataset.g);closeDrawer();window.scrollTo(0,0);});
@@ -1114,24 +1083,24 @@ function roleText(c){
 function candHTML(c,friend,day){
   const nm=`<span class="cname">${shortName(c.name)}<span class="role">${roleText(c)}</span></span>`;
   if(c.lock){
-    return `<div class="cand locked">${nm}<span class="cact"><span class="state lock">nel gruppo ✈</span></span></div>`;
+    return `<div class="cand locked">${nm}<span class="cact"><span class="state lock">nel gruppo <span class="ic ic-plane" aria-hidden="true"></span></span></span></div>`;
   }
   const ds=`data-r="${c.roster}" data-n="${c.name}" data-f="${friend.name}" data-d="${day}"`;
   if(!c.dec){
     return `<div class="cand">${nm}<span class="cact">
-      <button class="mini pend" data-act="pending" ${ds} title="chiesto, in attesa">⏳</button>
-      <button class="mini ok" data-act="secure" ${ds} title="approved">✓</button>
-      <button class="mini no" data-act="decline" ${ds} title="ha detto no">✕</button>
+      <button class="mini pend" data-act="pending" ${ds} title="chiesto, in attesa" aria-label="Chiesto, in attesa"><span class="ic ic-sync" aria-hidden="true"></span></button>
+      <button class="mini ok" data-act="secure" ${ds} title="approved" aria-label="Approved"><span class="ic ic-check" aria-hidden="true"></span></button>
+      <button class="mini no" data-act="decline" ${ds} title="ha detto no" aria-label="Ha detto no"><span class="ic ic-close" aria-hidden="true"></span></button>
     </span></div>`;
   }
   if(c.dec.status==="secured"){
-    const lbl="✓ "+(c.dec.by||"?");
+    const lbl='<span class="ic ic-check" aria-hidden="true"></span> '+(c.dec.by||"?");
     return `<div class="cand resolved secured">${nm}<span class="cact"><span class="state secured">${lbl}</span>
-      <button class="mini undo" data-act="undo" ${ds}>↩</button></span></div>`;
+      <button class="mini undo" data-act="undo" ${ds} aria-label="Annulla"><span class="ic ic-back" aria-hidden="true"></span></button></span></div>`;
   }
   if(c.dec.status==="declined"){
-    return `<div class="cand resolved declined">${nm}<span class="cact"><span class="state declined">✕ no</span>
-      <button class="mini undo" data-act="undo" ${ds}>↩</button></span></div>`;
+    return `<div class="cand resolved declined">${nm}<span class="cact"><span class="state declined"><span class="ic ic-close" aria-hidden="true"></span> no</span>
+      <button class="mini undo" data-act="undo" ${ds} aria-label="Annulla"><span class="ic ic-back" aria-hidden="true"></span></button></span></div>`;
   }
   return ""; /* pending: vive nel resoconto */
 }
@@ -1156,19 +1125,19 @@ function poolsHTML(w,day,shared){
     const cs=filterMode(candidates(w.f,[r],w.st.type,day));
     const rows=cs.length?cs.map(c=>candHTML(c,w.f,day)).join(""):`<div class="nonecand">${state.ui.cand==="only"?"nessun escluso":"nessun nominativo disponibile"}</div>`;
     return `<div class="pool ${sh?'shared':''}">
-      <div class="ptop"><span class="rbadge ${sh?'shared':''}">R ${String(r).padStart(2,"0")}</span>${sh?'<span class="ptag">conteso</span>':''}</div>
+      <div class="ptop"><span class="rbadge tw-code ${sh?'shared':''}">R ${String(r).padStart(2,"0")}</span>${sh?'<span class="ptag">conteso</span>':''}</div>
       ${rows}</div>`;
   }).join("");
   const pts=filterMode(ptCandidates(w.st.type,day));
   if(pts.length){
     h+=`<div class="pool ptpool">
-      <div class="ptop"><span class="rbadge ptb">PT</span><span class="ptag t">part-time liberi</span></div>
+      <div class="ptop"><span class="rbadge tw-code ptb">PT</span><span class="ptag t">part-time liberi</span></div>
       ${pts.map(c=>candHTML(c,w.f,day)).join("")}</div>`;
   }
   const flx=filterMode(flexiCandidates(w.f,w.st.type,day));
   if(flx.length){
     h+=`<div class="pool ptpool">
-      <div class="ptop"><span class="rbadge ptb">FLEX</span><span class="ptag t">flexi liberi</span></div>
+      <div class="ptop"><span class="rbadge tw-code ptb">FLEX</span><span class="ptag t">flexi liberi</span></div>
       ${flx.map(c=>candHTML(c,w.f,day)).join("")}</div>`;
   }
   return h;
@@ -1178,7 +1147,7 @@ function workerEntryHTML(w,d,shared){
   const av=availableCount(w.f,w.partners,w.st.type,d);
   let h=`<div class="whead"><span class="who">${w.f.name||w.f.code}</span>
     <span class="pill ${w.st.type}">${w.st.type==='early'?'EARLY':'LATE'} Day ${w.st.dayShow!=null?w.st.dayShow:w.st.day}</span>`;
-  if(pend.length)h+=`<span class="pill pendp">⏳ ${pend.map(p=>shortName(p.name)).join(", ")}</span>`;
+  if(pend.length)h+=`<span class="pill pendp"><span class="ic ic-sync" aria-hidden="true"></span> ${pend.map(p=>shortName(p.name)).join(", ")}</span>`;
   else if(av===0)h+=`<span class="pill warn">nessuno disponibile</span>`;
   h+=`</div>`;
   h+=poolsHTML(w,d,shared);
@@ -1235,16 +1204,16 @@ function renderRecap(){
     return Object.keys(m).sort().map(d=>({d,items:m[d]}));
   }
   function pendRow(it){
-    return `<div class="ritem pend"><span class="rl"><b>${it.by}</b> → <span class="rwait">⏳ ${shortName(it.name)}</span> <span class="rmeta">R${String(it.roster).padStart(2,"0")}</span></span>
-      <span class="cact"><button class="mini ok" data-ract="confirm" data-r="${it.roster}" data-n="${it.name}" data-d="${it.d}">✓</button>
-      <button class="mini no" data-ract="reject" data-r="${it.roster}" data-n="${it.name}" data-d="${it.d}">✕</button></span></div>`;
+    return `<div class="ritem pend"><span class="rl"><b>${it.by}</b> → <span class="rwait"><span class="ic ic-sync" aria-hidden="true"></span> ${shortName(it.name)}</span> <span class="rmeta">R${String(it.roster).padStart(2,"0")}</span></span>
+      <span class="cact"><button class="mini ok" data-ract="confirm" data-r="${it.roster}" data-n="${it.name}" data-d="${it.d}" aria-label="Conferma"><span class="ic ic-check" aria-hidden="true"></span></button>
+      <button class="mini no" data-ract="reject" data-r="${it.roster}" data-n="${it.name}" data-d="${it.d}" aria-label="Rifiuta"><span class="ic ic-close" aria-hidden="true"></span></button></span></div>`;
   }
   function doneRow(it){
     if(it.kind==="swap")return `<div class="ritem"><span class="rl"><b>${it.f.name}</b> → <span class="rswap">${shortName(it.sw.name)}</span> <span class="rmeta">R${String(it.sw.roster).padStart(2,"0")}</span></span>
-      <button class="mini undo" data-ract="undoswap" data-r="${it.sw.roster}" data-n="${it.sw.name}" data-d="${it.d}">↩</button></div>`;
+      <button class="mini undo" data-ract="undoswap" data-r="${it.sw.roster}" data-n="${it.sw.name}" data-d="${it.d}" aria-label="Annulla"><span class="ic ic-back" aria-hidden="true"></span></button></div>`;
     const pair=map[it.k]||["skip",it.k];
     return `<div class="ritem"><span class="rl"><b>${it.f.name}</b> → <span class="rpill ${pair[0]}">${pair[1]}</span></span>
-      <button class="mini undo" data-ract="undoleave" data-fc="${it.f.code}" data-d="${it.d}">↩</button></div>`;
+      <button class="mini undo" data-ract="undoleave" data-fc="${it.f.code}" data-d="${it.d}" aria-label="Annulla"><span class="ic ic-back" aria-hidden="true"></span></button></div>`;
   }
   function section(cls,label,n,groups,rowFn){
     if(!groups.length)return "";
@@ -1255,10 +1224,10 @@ function renderRecap(){
     return s+`</div></div>`;
   }
   let h=`<div class="rtitle">Resoconto</div>`;
-  h+=section("pend","⏳ In attesa",pend.length,byDay(pend),pendRow);
-  h+=section("done","✓ Presi",done.length,byDay(done),doneRow);
+  h+=section("pend","<span class='ic ic-sync' aria-hidden='true'></span> In attesa",pend.length,byDay(pend),pendRow);
+  h+=section("done","<span class='ic ic-check' aria-hidden='true'></span> Presi",done.length,byDay(done),doneRow);
   if(free.length){
-    h+=`<div class="rsec done"><div class="rsec-h"><span>🌙 Gi&agrave; OFF</span><span class="rsec-n">${free.length}</span></div>`
+    h+=`<div class="rsec done"><div class="rsec-h"><span><span class="ic ic-moon" aria-hidden="true"></span> Gi&agrave; OFF</span><span class="rsec-n">${free.length}</span></div>`
       +`<div class="rsec-b"><div class="rday"><span class="rday-h" style="font-weight:400">`
       +free.map(d=>weekday(d)+" "+pretty(d)).join(" &#183; ")+`</span></div></div></div>`;
   }
@@ -1326,7 +1295,7 @@ function renderPlan(){
       const declN=declinedCountForDay(d);
       const showEx=state.ui.cand==="active"&&declN>0;
       const exBtn=showEx?`<button class="exbtn ${exclDays.has(d)?'on':''}" data-exday="${d}">${exclDays.has(d)?'nascondi':'esclusi'} ${declN}</button>`:'';
-      el.innerHTML=`<div class="dhead"><span class="dt"><small>${weekday(d)}</small>${pretty(d)}</span>
+      el.innerHTML=`<div class="dhead"><span class="dt tw-display"><small>${weekday(d)}</small>${pretty(d)}</span>
         <span class="dhead-r">${exBtn}<span class="tag ${unres.length?'todo':'done'}">${unres.length?unres.length+" da fare":"fatto"}</span></span></div>`;
       const body=document.createElement("div");body.className="dbody";
       unres.forEach(w=>{const wr=document.createElement("div");wr.className="worker";wr.innerHTML=workerEntryHTML(w,d,shared);body.appendChild(wr);});
@@ -1334,16 +1303,16 @@ function renderPlan(){
       const resolved=exclDays.has(d)?ws.filter(w=>isWork(w.st)&&securedSwapFor(w.f.name,d)):[];
       resolved.forEach(w=>{
         const wr=document.createElement("div");wr.className="worker";
-        wr.innerHTML=`<div class="rsolved">✓ ${w.f.name||w.f.code} — già preso, esclusi qui sotto</div>`+workerEntryHTML(w,d,shared);
+        wr.innerHTML=`<div class="rsolved"><span class="ic ic-check" aria-hidden="true"></span> ${w.f.name||w.f.code} — già preso, esclusi qui sotto</div>`+workerEntryHTML(w,d,shared);
         body.appendChild(wr);
       });
       // se nessuno del gruppo lavora quel giorno non serve la scheda: sta nel resoconto come "gia OFF"
       if(!unres.length&&!resolved.length){
         if(!workersOn(d).some(w=>isWork(w.st))&&state.ui.day==="all")return;
-        body.insertAdjacentHTML("beforeend",`<div class="free">✓ niente da fare</div>`);
+        body.insertAdjacentHTML("beforeend",`<div class="free"><span class="ic ic-check" aria-hidden="true"></span> niente da fare</div>`);
       }
       if(shared.size&&unres.length>1)
-        body.insertAdjacentHTML("beforeend",`<div class="clashnote">⚠ Roster ${[...shared].sort((a,b)=>a-b).join(", ")} contesi — dividetevi</div>`);
+        body.insertAdjacentHTML("beforeend",`<div class="clashnote"><span class="ic ic-bolt" aria-hidden="true"></span> Roster ${[...shared].sort((a,b)=>a-b).join(", ")} contesi — dividetevi</div>`);
       el.appendChild(body);box.appendChild(el);
     });
   } else {
@@ -1351,7 +1320,7 @@ function renderPlan(){
     participants().forEach(({f})=>{
       if(personF!==null&&f.code!==personF)return;
       const el=document.createElement("div");el.className="day";
-      el.innerHTML=`<div class="dhead"><span class="dt">${f.name||f.code}</span><span class="tag done">R ${String(f.roster).padStart(2,"0")}</span></div>`;
+      el.innerHTML=`<div class="dhead"><span class="dt tw-display">${f.name||f.code}</span><span class="tag done">R ${String(f.roster).padStart(2,"0")}</span></div>`;
       const body=document.createElement("div");body.className="dbody";
       let shown=0;
       days.forEach(d=>{
@@ -1366,7 +1335,7 @@ function renderPlan(){
         wr.innerHTML=inner;
         body.appendChild(wr);
       });
-      if(!shown)body.insertAdjacentHTML("beforeend",'<div class="free">✓ niente da fare</div>');
+      if(!shown)body.insertAdjacentHTML("beforeend",'<div class="free"><span class="ic ic-check" aria-hidden="true"></span> niente da fare</div>');
       el.appendChild(body);box.appendChild(el);
     });
   }
@@ -1421,7 +1390,7 @@ function renderCrew(){
   let h="";
   for(let R=1;R<=16;R++){
     const list=ROSTER_PEOPLE[R]||(ROSTER_PEOPLE[R]=[]);
-    h+=`<div class="crow"><div class="crow-h"><span class="rbadge">R ${String(R).padStart(2,"0")}</span>
+    h+=`<div class="crow"><div class="crow-h"><span class="rbadge tw-code">R ${String(R).padStart(2,"0")}</span>
       <button class="mini alx" data-cadd="${R}">+ persona</button></div>`;
     h+=list.map((p,i)=>{
       const role=p[1]||"Ju",flag=p[2]||"";
@@ -1431,7 +1400,7 @@ function renderCrew(){
         <input type="text" class="cp-name" value="${(p[0]||"").replace(/"/g,'&quot;')}" placeholder="Nome" data-cr="${R}" data-ci="${i}">
         <select class="cp-role" data-cr="${R}" data-ci="${i}">${roleOpts}</select>
         <select class="cp-flag" data-cr="${R}" data-ci="${i}">${flagOpts}</select>
-        <button class="mini no cp-del" data-cr="${R}" data-ci="${i}">✕</button>
+        <button class="mini no cp-del" data-cr="${R}" data-ci="${i}" aria-label="Rimuovi"><span class="ic ic-close" aria-hidden="true"></span></button>
       </div>`;
     }).join("");
     h+=`</div>`;
@@ -1466,7 +1435,7 @@ function _pref(){let t="auto";try{t=localStorage.getItem(TKEY)||"auto";}catch(e)
 function applyTheme(){
   const p=_pref();
   const t=p==="auto"?(_sysDark()?"dark":"light"):p;
-  document.body.classList.toggle("dark",t==="dark");
+  document.documentElement.setAttribute("data-theme",t);
   const bg=getComputedStyle(document.body).getPropertyValue("--paper").trim();
   document.documentElement.style.background=bg||"";
   const mc=document.querySelector('meta[name="theme-color"]');
@@ -1495,7 +1464,7 @@ function copyRecap(){
   }
   if(!pend.length&&!done.length)lines.push("(niente ancora)");
   const txt=lines.join("\n");
-  const done2=()=>{const b=document.getElementById("copyRecap");if(b){const o=b.textContent;b.textContent="✓ Copiato!";setTimeout(()=>b.textContent=o,1500);}};
+  const done2=()=>{const b=document.getElementById("copyRecap");if(b){const o=b.textContent;b.textContent="Copiato!";setTimeout(()=>b.textContent=o,1500);}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done2,()=>{prompt("Copia:",txt);});
   else prompt("Copia:",txt);
 }
@@ -1547,12 +1516,12 @@ function init(){
 init();
 </script>
 <nav class="appnav" id="appNav">
-  <a href="/"><span class="ai">🏠</span>Home</a>
-  <a href="/?go=planner"><span class="ai">🧳</span>Viaggi</a>
-  <a href="/?go=events"><span class="ai">🎟️</span>Eventi</a>
-  <span class="on"><span class="ai">🔄</span>Swap</span>
-  <a href="/flightscan/"><span class="ai">✈️</span>Voli</a>
-  <a href="/?go=leave"><span class="ai">🌴</span>Ferie</a>
+  <a href="/"><span class="ai ic ic-home" aria-hidden="true"></span>Home</a>
+  <a href="/?go=planner"><span class="ai ic ic-trip" aria-hidden="true"></span>Viaggi</a>
+  <a href="/?go=events"><span class="ai ic ic-ticket" aria-hidden="true"></span>Eventi</a>
+  <span class="on"><span class="ai ic ic-swap" aria-hidden="true"></span>Swap</span>
+  <a href="/flightscan/"><span class="ai ic ic-plane" aria-hidden="true"></span>Voli</a>
+  <a href="/?go=leave"><span class="ai ic ic-sun" aria-hidden="true"></span>Ferie</a>
 </nav>
 
 <script>
@@ -1581,5 +1550,6 @@ init();
   document.addEventListener("DOMContentLoaded",window.applyNavBar);
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js");});</script>
 </body>
 </html>
