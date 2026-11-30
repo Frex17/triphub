@@ -1,8 +1,8 @@
 # TripHub
 
-Phase: 4 Verify
+Phase: 5 Release
 Track: Web
-Next: Commit del branch upgrade/design-build, prova sulla preview Vercel, poi decidere il login per i dati Supabase
+Next: Creare gli account crew su Supabase e aggiungere le email in crew_members, provare il login sulla preview, poi merge su main e togliere le regole anon
 
 ## Progetto
 - PWA statica per crew: home (`index.html`), Swap Planner (`swap/`), FlightScan (`flightscan/`).

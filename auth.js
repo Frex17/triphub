@@ -4,6 +4,10 @@
 const SUPABASE_URL = "https://sdksosnjtzkdgolntfrp.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNka3Nvc25qdHprZGdvbG50ZnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMDU3MzQsImV4cCI6MjA5Njc4MTczNH0.BT-cI3Obd5TeBa5xN5ckrsC5xIm1MtMphXQABTiWVc8";
 
+// Chi non ha email entra col crewcode: diventa <crewcode>@CREW_DOMAIN (indirizzo fittizio, nessuna email inviata).
+const CREW_DOMAIN = "triphub-eight.vercel.app";
+function toLogin(v) { v = v.trim().toLowerCase(); return v.includes("@") ? v : v + "@" + CREW_DOMAIN; }
+
 let clientP = null;
 export function getClient() {
   if (!clientP) {
@@ -58,9 +62,9 @@ function showLogin(sb) {
       '<form class="tw-coupon tw-login-card" novalidate>' +
       '<div class="tw-coupon-head"><span id="twLoginT">Accesso crew</span><span class="tw-mark tw-login-mark">Trip<b>Hub</b></span></div>' +
       '<div class="tw-login-body">' +
-      '<p class="tw-login-hint">Entra con l\'account che ti ha creato chi gestisce TripHub. Resti dentro su questo telefono.</p>' +
-      '<label class="tw-label" for="twEmail">Email</label>' +
-      '<input id="twEmail" type="email" autocomplete="username" inputmode="email" required>' +
+      '<p class="tw-login-hint">Entra con la tua email o il tuo crewcode (es. NUZZMA). Basta una volta: vale per TripHub, Swap e FlightScan su questo telefono.</p>' +
+      '<label class="tw-label" for="twEmail">Email o crewcode</label>' +
+      '<input id="twEmail" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required>' +
       '<label class="tw-label" for="twPass">Password</label>' +
       '<input id="twPass" type="password" autocomplete="current-password" required>' +
       '<p class="tw-login-err" role="alert" hidden></p>' +
@@ -75,15 +79,15 @@ function showLogin(sb) {
     wrap.querySelector("#twEmail").focus();
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = wrap.querySelector("#twEmail").value.trim().toLowerCase();
+      const email = toLogin(wrap.querySelector("#twEmail").value);
       const password = wrap.querySelector("#twPass").value;
       err.hidden = true;
-      if (!email || !password) { err.textContent = "Scrivi email e password."; err.hidden = false; return; }
+      if (!wrap.querySelector("#twEmail").value.trim() || !password) { err.textContent = "Scrivi email (o crewcode) e password."; err.hidden = false; return; }
       btn.disabled = true; btn.textContent = "Controllo…";
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
         err.textContent = /invalid/i.test(error.message)
-          ? "Email o password sbagliate. Riprova o chiedi a chi gestisce TripHub."
+          ? "Crewcode/email o password sbagliati. Riprova o chiedi a chi gestisce TripHub."
           : "Accesso non riuscito: " + error.message;
         err.hidden = false; btn.disabled = false; btn.textContent = "Entra";
         return;
