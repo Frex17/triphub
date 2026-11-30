@@ -153,3 +153,18 @@ input::placeholder,textarea::placeholder{color:var(--tw-muted);opacity:1}
 .tw-mark b{color:var(--tw-nav-on);font-weight:800}
 .tw-mark small{display:inline-block;margin-left:10px;font-family:var(--tw-cond);font-weight:700;font-size:13px;letter-spacing:.14em;color:#B9C2DC;vertical-align:middle}
 .tw-sync{font-family:var(--tw-cond);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B9C2DC}
+
+/* ---------- login crew (auth.js) ---------- */
+.tw-login{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:var(--tw-navy)}
+.tw-login-card{width:100%;max-width:380px;color:var(--tw-ink)}
+.tw-login-mark{font-size:20px;color:var(--tw-ink)}
+.tw-login-mark b{color:var(--tw-red-ink)}
+.tw-login-body{display:grid;gap:6px;padding:14px}
+.tw-login-hint{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--tw-muted)}
+.tw-login-body .tw-label{margin-top:6px}
+.tw-login-body input{min-height:48px;padding:0 12px;font-size:16px;color:var(--tw-ink);background:var(--tw-field);border:1px solid var(--tw-rule-strong);border-radius:var(--tw-r)}
+.tw-login-body input:focus{outline:none;border-color:var(--tw-red);box-shadow:var(--tw-focus)}
+.tw-login-err{margin:6px 0 0;padding:10px 12px;font-size:14px;color:var(--tw-bad);background:var(--tw-bad-bg);border-radius:var(--tw-r)}
+.tw-login-foot{padding:14px}
+.tw-login-foot .tw-btn{width:100%;min-height:48px}
+.tw-login-foot .tw-btn:disabled{opacity:.6}

@@ -728,8 +728,7 @@ async function connectEvent(){
 async function initSupabase(){
   if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return;
   try{
-    const m=await import("https://esm.sh/@supabase/supabase-js@2");
-    sb=m.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    sb=await (await import("/auth.js")).requireLogin();   // login crew: senza, niente dati
     sbReady=true;setSync(true);
     await connectEvent();
     await initEventsSync();

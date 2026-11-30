@@ -483,7 +483,7 @@ async function openImport(){
   showImportModal('<div class="status"><div class="spin"></div>Carico i gruppi da Swap Planner...</div>');
   try{
     var url=SB_URL+"/rest/v1/swap_events?select=id,name,start_day,end_day,participants,deleted&deleted=eq.false&order=start_day.asc";
-    var r=await fetch(url,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+    var r=await fetch(url,{headers:await sbHeaders()});
     if(!r.ok) throw new Error("HTTP "+r.status);
     IMPORT_ROWS=await r.json();
     if(!IMPORT_ROWS || !IMPORT_ROWS.length){ showImportModal('<div class="impmuted">Nessun gruppo attivo su Swap Planner.</div>'); return; }
@@ -507,7 +507,8 @@ function pickGroup(i){
 
 // ---- viaggi salvati (condivisi su Supabase) ----
 var SB_TRIPS=SB_URL+"/rest/v1/flightscan_trips";
-function sbHeaders(extra){ var h={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}; if(extra){ for(var k in extra) h[k]=extra[k]; } return h; }
+// token della sessione crew (auth.js): senza login Supabase non restituisce dati
+async function sbHeaders(extra){ var tok=await (await import("/auth.js")).accessToken(); var h={apikey:SB_KEY,Authorization:"Bearer "+(tok||SB_KEY)}; if(extra){ for(var k in extra) h[k]=extra[k]; } return h; }
 function flash(msg){ var t=el("toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(window.__ft); window.__ft=setTimeout(function(){ t.classList.remove("show"); },1900); }
 function litBtn(b){ if(!b) return; b.classList.add("lit"); setTimeout(function(){ b.classList.remove("lit"); },280); }
 
@@ -518,7 +519,7 @@ function newSearch(){ closeTrips(); openSearch(); }
 async function fetchTrips(){
   el("tripsList").innerHTML='<div class="status"><div class="spin"></div>Carico i viaggi...</div>';
   try{
-    var r=await fetch(SB_TRIPS+"?select=*&deleted=eq.false&order=updated_at.desc",{headers:sbHeaders()});
+    var r=await fetch(SB_TRIPS+"?select=*&deleted=eq.false&order=updated_at.desc",{headers:await sbHeaders()});
     if(!r.ok) throw new Error("HTTP "+r.status);
     renderTripsList(await r.json());
   }catch(e){
@@ -553,9 +554,9 @@ async function saveTrip(){
   if(!SEL.from && !SEL.to && !IMPORT_EVENT && !SAVED.length){ flash("Niente da salvare"); return; }
   var t=currentTrip(); TRIP_ID=t.id;
   try{
-    var r=await fetch(SB_TRIPS,{method:"POST",headers:sbHeaders({"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(t)});
+    var r=await fetch(SB_TRIPS,{method:"POST",headers:await sbHeaders({"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(t)});
     if(!r.ok){
-      var r2=await fetch(SB_TRIPS+"?id=eq."+encodeURIComponent(t.id),{method:"PATCH",headers:sbHeaders({"Content-Type":"application/json"}),body:JSON.stringify(t)});
+      var r2=await fetch(SB_TRIPS+"?id=eq."+encodeURIComponent(t.id),{method:"PATCH",headers:await sbHeaders({"Content-Type":"application/json"}),body:JSON.stringify(t)});
       if(!r2.ok) throw new Error("HTTP "+r.status+"/"+r2.status);
     }
     flash("Viaggio salvato");
@@ -588,7 +589,7 @@ function deleteTripIdx(i){
   voidThen(document.querySelectorAll(".trow")[i],function(){ deleteTripNow(t); });
 }
 async function deleteTripNow(t){
-  try{ await fetch(SB_TRIPS+"?id=eq."+encodeURIComponent(t.id),{method:"PATCH",headers:sbHeaders({"Content-Type":"application/json"}),body:JSON.stringify({deleted:true,updated_at:new Date().toISOString()})}); }catch(e){}
+  try{ await fetch(SB_TRIPS+"?id=eq."+encodeURIComponent(t.id),{method:"PATCH",headers:await sbHeaders({"Content-Type":"application/json"}),body:JSON.stringify({deleted:true,updated_at:new Date().toISOString()})}); }catch(e){}
   if(TRIP_ID===t.id) TRIP_ID=null;
   fetchTrips();
 }

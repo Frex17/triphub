@@ -2,10 +2,10 @@
 // Pagine: prima la rete (aggiornamenti subito), poi la copia salvata.
 // File statici: copia salvata subito, aggiornata in background.
 // API e Supabase: sempre rete (dati vivi, mai serviti vecchi).
-const CACHE = "triphub-v2";
+const CACHE = "triphub-v3";
 const SHELL = [
   "/", "/swap/", "/flightscan/",
-  "/theme.css", "/manifest.json",
+  "/theme.css", "/auth.js", "/manifest.json",
   "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
   "/assets/fonts/archivo-latin.woff2", "/assets/fonts/archivo-narrow-latin.woff2"
 ];

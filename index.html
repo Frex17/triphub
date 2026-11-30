@@ -755,8 +755,7 @@ function mergeRows(rows){
 }
 async function initSupabase(){
   try{
-    const m=await import("https://esm.sh/@supabase/supabase-js@2");
-    sb=m.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    sb=await (await import("/auth.js")).requireLogin();   // login crew: senza, niente dati
     const res=await sb.from("triphub_trips").select("*");
     if(res.error)throw res.error;
     sbReady=true;setSync(true);
@@ -2287,6 +2286,9 @@ function settingsForm(){
     +'<p class="hint" style="margin-top:6px;text-transform:none;letter-spacing:0">Vale per tutte le app della suite. Se la nascondi, resta una linguetta in basso per riaprirla.</p>'
     +'<label style="margin-top:16px">Sincronizzazione</label>'
     +'<p class="hint" id="setSync" style="text-transform:none;letter-spacing:0">…</p>'
+    +'<label style="margin-top:16px">Account</label>'
+    +'<p class="hint" id="setWho" style="text-transform:none;letter-spacing:0">…</p>'
+    +'<div class="mrow" style="margin-top:8px"><button class="btn ghost" id="sLogout">Esci</button></div>'
     +'<label style="margin-top:16px">Backup</label>'
     +'<p class="hint" style="text-transform:none;letter-spacing:0">Copia di tutti i dati salvati su questo telefono (Viaggi, Swap, FlightScan, impostazioni).</p>'
     +'<div class="mrow" style="margin-top:8px"><button class="btn ghost" id="sExport">'+icn("download")+' Esporta</button><button class="btn ghost" id="sImport">'+icn("sync")+' Ripristina</button></div>'
@@ -2310,6 +2312,10 @@ function settingsForm(){
   });
   document.getElementById("setSync").textContent=sbReady?"Attiva — i viaggi sono condivisi con la crew.":"Non attiva al momento.";
   mBody.querySelector("#sClose").onclick=closeModal;
+  import("/auth.js").then(a=>{
+    a.currentEmail().then(e=>{const w=document.getElementById("setWho");if(w)w.textContent=e?("Entrato come "+e+". Vale per tutte le app della suite."):"Non hai fatto l'accesso.";});
+    mBody.querySelector("#sLogout").onclick=()=>{if(confirm("Uscire da TripHub su questo telefono?"))a.logout();};
+  });
 }
 // ---- backup: tutto il localStorage dell'app (stesso dominio = tutta la suite) ----
 function exportBackup(){
